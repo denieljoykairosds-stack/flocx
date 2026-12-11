@@ -122,6 +122,36 @@ button.help-btn:hover {
   font-weight: 800;
 }
 
+/* ===== Notes in the results and guide ===== */
+/* "Toxic ammonia was not calculated…" – soft blue info box */
+.nh3-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--info-bg);
+  color: var(--info-ink);
+  font-size: 0.92rem;
+}
+
+/* "FlocX gives general guidance…" – small note with an info icon */
+.disclaimer {
+  margin: 14px 0 0;
+  padding-left: 24px;
+  position: relative;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.disclaimer::before {
+  content: "ℹ️";
+  position: absolute;
+  left: 0;
+}
+
+.guide-disclaimer {
+  margin: 4px 24px 12px;
+}
+
 /* ===== Language switch EN | FIL (Feature 7) ===== */
 /* The switch sits above the "How to use" button, on the right of the header */
 .header-actions {

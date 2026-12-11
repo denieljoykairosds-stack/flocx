@@ -109,6 +109,13 @@ function readForm() {
 
   // Level 4: if TAN, pH and temperature are all there, calculate toxic ammonia
   const nh3 = getNH3(values);
+
+  // TAN typed but pH or temperature missing? Remember which ones, for a note.
+  const nh3Missing = [];
+  if (values.tan !== undefined && nh3 === null) {
+    if (values.ph === undefined) nh3Missing.push(PARAMETERS.ph.name);
+    if (values.temp === undefined) nh3Missing.push(PARAMETERS.temp.name);
+  }
   if (nh3 !== null) {
     const band = findBand(nh3.nh3n, AMMONIA_NH3.bands);
     const percent = (nh3.fraction * 100).toFixed(1);
@@ -124,17 +131,19 @@ function readForm() {
     });
   }
 
-  return { values: values, results: results, errors: errors };
+  return { values: values, results: results, errors: errors, nh3Missing: nh3Missing };
 }
 
 // Runs when you press "Check water"
 function checkWater() {
   const form = readForm();
-  showResults(form.results, form.errors);
+  showResults(form.results, form.errors, form.nh3Missing);
 }
 
-// Builds the results on the page
-function showResults(results, errors) {
+// Builds the results on the page.
+// Empty boxes were already skipped in readForm, so ONE value is enough.
+// nh3Missing = names of what is missing for toxic ammonia (may be empty)
+function showResults(results, errors, nh3Missing) {
   resultsBox.innerHTML = "";
   const heading = document.createElement("h2");
   heading.textContent = t("resultsTitle");
@@ -213,6 +222,14 @@ function showResults(results, errors) {
     resultsBox.appendChild(row);
   }
 
+  // TAN without pH or temperature: explain why toxic ammonia is not shown
+  if (nh3Missing && nh3Missing.length > 0) {
+    addMessage(t("nh3Missing", { list: nh3Missing.join(", ") }), "nh3-note");
+  }
+
+  // Always remind that this is general guidance
+  addMessage(t("disclaimer"), "disclaimer");
+
   resultsBox.scrollIntoView({ behavior: "smooth" });
 }
 
@@ -223,7 +240,7 @@ function resetResults() {
   const resultsShown = resultsBox.querySelector(".result-row, .error-box");
   if (anyTyped && resultsShown) {
     const form = readForm();
-    showResults(form.results, form.errors);
+    showResults(form.results, form.errors, form.nh3Missing);
     return;
   }
   resultsBox.innerHTML = "";
@@ -339,7 +356,9 @@ function addMessage(text, className) {
   const p = document.createElement("p");
   p.className = className;
   p.textContent = text;
-  resultsBox.appendChild(p);
+  // Keep the general-guidance note as the very last line
+  const disclaimer = resultsBox.querySelector(".disclaimer");
+  resultsBox.insertBefore(p, disclaimer);   // (no note yet = add at the end)
 }
 
 // The coloured summary line, e.g. "Tank 1: 🔴 2 problem(s) need action now."
@@ -394,7 +413,7 @@ function storeReadings(readings) {
 // Runs when you press "Save reading"
 function saveReading() {
   const form = readForm();
-  showResults(form.results, form.errors);   // also show the check, so you see what you save
+  showResults(form.results, form.errors, form.nh3Missing);   // also show the check, so you see what you save
 
   // Don't save if there are mistakes or nothing was typed
   if (form.errors.length > 0) {
@@ -481,7 +500,7 @@ function showHistory() {
       const cell = row.insertCell();
       const value = reading.values[id];
       if (value === undefined) {
-        cell.textContent = "–";          // not tested that day
+        cell.textContent = "—";          // not tested that day (empty box)
         cell.className = "num muted";
       } else {
         // Colour the cell using TODAY's ranges in data.js
