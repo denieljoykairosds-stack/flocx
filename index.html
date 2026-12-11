@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Tells the browser which characters to use (so symbols like ° and ₃ show correctly) -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens instead of looking tiny -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlocX – Biofloc Water Quality</title>
+  <!-- Connects our stylesheet (the "look" of the page) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Level 5: makes FlocX installable like an app -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f5f4a">              <!-- colour of the phone's top bar -->
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">  <!-- icon on iPhone home screen -->
+</head>
+<body>
+
+  <!-- ===== HEADER: the top bar with the app name ===== -->
+  <header class="header">
+    <h1>FlocX</h1>
+    <p class="tagline">Water quality checker for biofloc systems</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== INTRO CARD ===== -->
+    <section class="card intro">
+      <p>
+        Test your tank water with your kits or meters, then type the results below.
+        FlocX will tell you if each value is <strong>safe</strong>, needs
+        <strong>caution</strong>, or is in <strong>danger</strong>.
+      </p>
+    </section>
+
+    <!-- ===== THE FORM: where the user types readings ===== -->
+    <form id="reading-form" class="card">
+
+      <!-- Group 1: tank info -->
+      <fieldset>
+        <legend>Tank</legend>
+        <label for="tank">Tank / pond name</label>
+        <input type="text" id="tank" placeholder="e.g. Tank 1">
+
+        <!-- datetime-local shows a date + time picker. app.js fills in "now" automatically. -->
+        <label for="time">Date and time of test</label>
+        <input type="datetime-local" id="time">
+      </fieldset>
+
+      <!-- Group 2: the basic water parameters -->
+      <fieldset>
+        <legend>Basic water quality</legend>
+
+        <label for="temp">Temperature <span class="unit">°C</span></label>
+        <input type="number" id="temp" step="0.1" placeholder="e.g. 28">
+
+        <label for="ph">pH</label>
+        <input type="number" id="ph" step="0.01" placeholder="e.g. 7.5">
+
+        <label for="do">Dissolved oxygen (DO) <span class="unit">mg/L</span></label>
+        <input type="number" id="do" step="0.1" placeholder="e.g. 5.5">
+
+        <label for="salinity">Salinity <span class="unit">ppt</span></label>
+        <input type="number" id="salinity" step="0.1" placeholder="e.g. 15">
+      </fieldset>
+
+      <!-- Group 3: nitrogen compounds (fish waste) -->
+      <fieldset>
+        <legend>Nitrogen</legend>
+
+        <label for="tan">Total ammonia nitrogen (TAN) <span class="unit">mg/L</span></label>
+        <input type="number" id="tan" step="0.01" placeholder="e.g. 0.5">
+
+        <label for="nitrite">Nitrite (NO₂⁻-N) <span class="unit">mg/L</span></label>
+        <input type="number" id="nitrite" step="0.01" placeholder="e.g. 0.2">
+
+        <label for="nitrate">Nitrate (NO₃⁻-N) <span class="unit">mg/L</span></label>
+        <input type="number" id="nitrate" step="0.1" placeholder="e.g. 50">
+      </fieldset>
+
+      <!-- Group 4: parameters special to biofloc -->
+      <fieldset>
+        <legend>Biofloc</legend>
+
+        <label for="alkalinity">Alkalinity <span class="unit">mg/L as CaCO₃</span></label>
+        <input type="number" id="alkalinity" step="1" placeholder="e.g. 150">
+
+        <label for="floc">Floc volume (Imhoff cone) <span class="unit">mL/L</span></label>
+        <input type="number" id="floc" step="0.1" placeholder="e.g. 10">
+      </fieldset>
+
+      <!-- The buttons. app.js listens for clicks on them using their ids. -->
+      <div class="button-row">
+        <button type="button" id="check-btn">Check water</button>
+        <button type="button" id="save-btn" class="secondary">Save reading</button>
+      </div>
+    </form>
+
+    <!-- ===== RESULTS: app.js fills this box after you press Check water ===== -->
+    <section id="results" class="card results">
+      <h2>Results</h2>
+      <p class="muted">Your results will appear here.</p>
+    </section>
+
+    <!-- ===== HISTORY: saved readings. app.js builds the table. ===== -->
+    <section class="card">
+      <h2 class="history-title">History</h2>
+      <p class="muted small">Saved on this device only (in this browser).</p>
+      <!-- This wrapper lets the wide table scroll sideways on phones -->
+      <div class="table-wrap">
+        <table id="history-table"></table>
+      </div>
+      <p id="history-empty" class="muted">No saved readings yet.</p>
+      <div id="history-buttons" class="button-row history-buttons">
+        <button type="button" id="export-btn" class="secondary">Export to CSV (Excel)</button>
+        <button type="button" id="clear-btn" class="danger-btn">Delete all history</button>
+      </div>
+    </section>
+
+    <!-- ===== TRENDS: chart.js draws the chart on the <canvas> ===== -->
+    <section class="card">
+      <h2 class="history-title">Trends</h2>
+      <p class="muted small">Green band = safe range. Dots are coloured by status.</p>
+      <div class="chart-controls">
+        <label for="chart-param">Parameter
+          <select id="chart-param"></select>
+        </label>
+        <label for="chart-tank">Tank
+          <select id="chart-tank"></select>
+        </label>
+      </div>
+      <div id="chart-box" class="chart-box">
+        <canvas id="chart"></canvas>
+      </div>
+      <p id="chart-empty" class="muted">Save some readings to see trends here.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>FlocX · Made for fishers and researchers</p>
+    <p>Guide values are general for biofloc systems. Always follow advice for your species.</p>
+    <p id="offline-status"></p>  <!-- app.js writes "Ready to use offline" here -->
+  </footer>
+
+  <!-- JavaScript files. Order matters:
+       data.js first (ranges), then chart.js (defines updateChart), then app.js (starts everything). -->
+  <script src="data.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
