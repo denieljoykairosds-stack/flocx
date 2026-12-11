@@ -17,7 +17,15 @@ const chartParamSelect = document.getElementById("chart-param");
 const chartTankSelect = document.getElementById("chart-tank");
 
 // Colours for the dots (same as the result boxes)
-const DOT_COLORS = { safe: "#2e9e5b", caution: "#e0a800", danger: "#d64545", info: "#3b7dd8" };
+const DOT_COLORS = { safe: "#1e8f50", caution: "#e07800", danger: "#d33a3a", info: "#2f6fd0" };
+
+// Colours for the rest of the chart (match the yellow theme in style.css)
+const CHART_COLORS = {
+  line: "#1f1a10",                    // dark line
+  grid: "#f0e7cf",                    // soft warm grid lines
+  text: "#6e6552",                    // axis numbers and dates
+  safeBand: "rgba(30, 143, 80, 0.12)" // light green safe band
+};
 
 // Fill the "Parameter" dropdown once: every parameter + the calculated NH₃
 for (const id in PARAMETERS) {
@@ -142,7 +150,7 @@ function drawChart(points, param) {
   if (safe) {
     const top = yPix(Math.min(safe.high, yMax));
     const bottom = yPix(Math.max(safe.low, yMin));
-    ctx.fillStyle = "rgba(46, 158, 91, 0.12)";
+    ctx.fillStyle = CHART_COLORS.safeBand;
     ctx.fillRect(pad.left, top, plotW, bottom - top);
   }
 
@@ -155,13 +163,13 @@ function drawChart(points, param) {
   for (let i = 0; i <= steps; i++) {
     const v = yMin + (yMax - yMin) * i / steps;
     const y = yPix(v);
-    ctx.strokeStyle = "#e3ebe7";
+    ctx.strokeStyle = CHART_COLORS.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(pad.left, y);
     ctx.lineTo(width - pad.right, y);
     ctx.stroke();
-    ctx.fillStyle = "#6b7a74";
+    ctx.fillStyle = CHART_COLORS.text;
     ctx.fillText(v.toFixed(decimals), pad.left - 8, y);
   }
 
@@ -183,7 +191,7 @@ function drawChart(points, param) {
   });
 
   // --- The line joining the points ---
-  ctx.strokeStyle = "#1f5f4a";
+  ctx.strokeStyle = CHART_COLORS.line;
   ctx.lineWidth = 2;
   ctx.beginPath();
   points.forEach((p, i) => {

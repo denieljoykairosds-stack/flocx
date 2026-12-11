@@ -1,17 +1,35 @@
 /* ============================================
-   FlocX styles
-   Colors are saved as "variables" here at the top,
+   FlocX styles – warm yellow theme
+   All colours live here as "variables",
    so you can change the whole theme in one place.
+   Rule of the theme: yellow is always paired with
+   DARK text (never white text on yellow).
    ============================================ */
 :root {
-  --green-dark: #1f5f4a;   /* header, buttons (biofloc water is greenish-brown) */
-  --green: #2e8b6a;
-  --bg: #f2f6f4;           /* page background */
-  --card: #ffffff;         /* card background */
-  --text: #1d2a25;
-  --muted: #6b7a74;        /* grey text for hints */
-  --border: #d5e0db;
-  --radius: 12px;          /* how round the corners are */
+  /* Brand */
+  --yellow: #ffc62e;        /* main warm yellow: header, main button */
+  --yellow-deep: #f2ae00;   /* hover / pressed yellow */
+  --yellow-soft: #fff3cc;   /* light yellow for highlights */
+  --yellow-tint: #fffaea;   /* very light yellow for inputs */
+
+  /* Neutrals */
+  --bg: #fdf8ec;            /* page background: warm off-white */
+  --card: #ffffff;
+  --ink: #1f1a10;           /* main text: dark warm brown-black */
+  --ink-soft: #4a4232;
+  --muted: #6e6552;         /* hints and small text */
+  --border: #ece2c8;
+
+  /* Status colours (results, history, chart) */
+  --safe: #1e8f50;     --safe-bg: #e5f5eb;     --safe-ink: #0f5130;
+  --caution: #e07800;  --caution-bg: #ffecd6;  --caution-ink: #7a3e00;
+  --danger: #d33a3a;   --danger-bg: #fde6e6;   --danger-ink: #8a1c1c;
+  --info: #2f6fd0;     --info-bg: #e7effb;     --info-ink: #1b3f78;
+
+  /* Shapes */
+  --radius: 18px;           /* cards */
+  --radius-sm: 12px;        /* inputs, buttons, result boxes */
+  --shadow: 0 1px 2px rgba(60, 45, 10, 0.05), 0 6px 20px rgba(60, 45, 10, 0.06);
 }
 
 /* Makes width calculations simpler: padding is included in the width */
@@ -21,70 +39,146 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  font-size: 16px;
   background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+h1, h2 {
+  line-height: 1.15;
 }
 
 /* ===== Header ===== */
 .header {
-  background: var(--green-dark);
-  color: white;
-  text-align: center;
-  padding: 24px 16px;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 28px 20px 30px;
+  border-radius: 0 0 28px 28px;   /* soft rounded bottom edge */
+}
+
+.header-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  flex: none;
 }
 
 .header h1 {
   margin: 0;
-  font-size: 2.2rem;
-  letter-spacing: 1px;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .tagline {
-  margin: 4px 0 0;
-  opacity: 0.85;
+  margin: 2px 0 0;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
 }
 
 /* ===== Main layout ===== */
 .container {
-  max-width: 600px;      /* stays narrow and readable on big screens */
+  max-width: 680px;      /* stays narrow and readable on big screens */
   margin: 0 auto;        /* centers it */
-  padding: 16px;
+  padding: 20px 16px 8px;
 }
 
 /* A "card" is a white box with rounded corners and a soft shadow */
 .card {
   background: var(--card);
   border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+/* The intro card is light yellow, so it stands out a little */
+.intro {
+  background: var(--yellow-soft);
+  border-color: #f6e3a4;
 }
 
 .intro p {
   margin: 0;
 }
 
-/* ===== Form ===== */
-fieldset {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 16px 16px;
-  margin: 0 0 16px;
+/* Colour key under the intro text */
+.legend-key {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
+.legend-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-safe    { background: var(--safe); }
+.dot-caution { background: var(--caution); }
+.dot-danger  { background: var(--danger); }
+
+/* ===== Form ===== */
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+/* Group titles like "Nitrogen", with a small yellow marker */
 legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 700;
-  color: var(--green-dark);
-  padding: 0 6px;
+  font-size: 1.05rem;
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+legend::before {
+  content: "";
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--yellow);
+}
+
+/* One column on phones; two columns on wider screens (see bottom) */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 16px;
 }
 
 label {
   display: block;        /* puts each label on its own line */
   margin-top: 12px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.93rem;
+  color: var(--ink);
 }
 
 .unit {
@@ -93,60 +187,108 @@ label {
   font-size: 0.85rem;
 }
 
-input {
+input,
+select {
   width: 100%;
-  padding: 12px;         /* big boxes = easy to tap with wet fingers */
-  margin-top: 4px;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  min-height: 48px;      /* big boxes = easy to tap with wet fingers */
+  padding: 12px 14px;
+  margin-top: 6px;
+  font: inherit;
+  font-size: 1rem;       /* 16px stops iPhones from zooming in */
+  color: var(--ink);
+  background: var(--yellow-tint);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+input::placeholder {
+  color: #a89d82;
 }
 
 /* Highlight the box you are typing in */
-input:focus {
+input:focus,
+select:focus {
   outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(46, 139, 106, 0.2);
+  background: white;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(255, 198, 46, 0.45);
 }
 
+/* ===== Buttons ===== */
 button {
   width: 100%;
-  padding: 14px;
-  font-size: 1.1rem;
+  min-height: 50px;
+  padding: 13px 18px;
+  font: inherit;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: white;
-  background: var(--green);
-  border: none;
-  border-radius: 8px;
+  color: var(--ink);             /* dark text on yellow */
+  background: var(--yellow);
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
 }
 
 button:hover {
-  background: var(--green-dark);
+  background: var(--yellow-deep);
+  border-color: var(--yellow-deep);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* White button with dark outline: less important than "Check water" */
+button.secondary {
+  background: white;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+button.secondary:hover {
+  background: var(--yellow-soft);
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
 }
 
 /* ===== Results ===== */
+.results h2,
+.section-title {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
 .results h2 {
-  margin-top: 0;
-  color: var(--green-dark);
+  margin-bottom: 14px;
 }
 
 .muted {
   color: var(--muted);
 }
 
-/* Status colors: background + strong left border */
-.safe    { background: #e7f6ee; border-left-color: #2e9e5b !important; }
-.caution { background: #fff6dc; border-left-color: #e0a800 !important; }
-.danger  { background: #fde8e8; border-left-color: #d64545 !important; }
-.info    { background: #e8f0fb; border-left-color: #3b7dd8 !important; }
+/* Status colours: soft background, strong left stripe, dark readable text */
+.safe    { background: var(--safe-bg);    border-left-color: var(--safe) !important;    color: var(--safe-ink); }
+.caution { background: var(--caution-bg); border-left-color: var(--caution) !important; color: var(--caution-ink); }
+.danger  { background: var(--danger-bg);  border-left-color: var(--danger) !important;  color: var(--danger-ink); }
+.info    { background: var(--info-bg);    border-left-color: var(--info) !important;    color: var(--info-ink); }
 
 /* The big line at the top of the results */
 .summary {
   font-weight: 700;
-  font-size: 1.05rem;
-  padding: 12px 14px;
-  border-radius: 8px;
+  font-size: 1.08rem;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
   border-left: 6px solid;
   margin-bottom: 16px;
 }
@@ -154,8 +296,8 @@ button:hover {
 /* One box per parameter */
 .result-row {
   border-left: 6px solid;
-  border-radius: 8px;
-  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
   margin-bottom: 10px;
 }
 
@@ -168,26 +310,32 @@ button:hover {
 }
 
 .result-name {
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--ink);
 }
 
+/* The "🟢 Safe" label, shown as a small white pill */
 .badge {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .advice {
   margin: 6px 0 0;
-  font-size: 0.92rem;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
 }
 
 /* Typing mistakes */
 .error-box {
-  background: #fde8e8;
-  color: #8a1f1f;
-  border-radius: 8px;
-  padding: 10px 14px;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
   margin-bottom: 16px;
 }
 
@@ -198,51 +346,36 @@ button:hover {
 
 /* Red border on a wrong input box */
 input.input-error {
-  border-color: #d64545;
-  background: #fff5f5;
-}
-
-/* ===== Buttons (Level 3) ===== */
-.button-row {
-  display: flex;
-  gap: 10px;
-}
-
-/* White button with green border: less important than "Check water" */
-button.secondary {
-  background: white;
-  color: var(--green-dark);
-  border: 2px solid var(--green);
-}
-
-button.secondary:hover {
-  background: #e7f6ee;
+  border-color: var(--danger);
+  background: #fff6f6;
 }
 
 .save-msg {
   font-weight: 700;
-  color: #2e9e5b;
-  margin: 8px 0 0;
+  color: var(--safe);
+  margin: 10px 0 0;
 }
 
 .error-text {
-  color: #b02a2a;
+  color: var(--danger-ink);
 }
 
 /* ===== History ===== */
-.history-title {
-  margin: 0;
-  color: var(--green-dark);
-}
-
 .small {
-  font-size: 0.85rem;
-  margin-top: 2px;
+  font-size: 0.86rem;
+  margin: 0 0 14px;
 }
 
 /* Lets the table scroll sideways instead of squashing on phones */
 .table-wrap {
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Hide the empty frame when there is no history yet */
+.table-wrap:has(table:empty) {
+  display: none;
 }
 
 table {
@@ -252,76 +385,95 @@ table {
 }
 
 th, td {
-  padding: 8px 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   text-align: left;
   white-space: nowrap;   /* keep each value on one line */
 }
 
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
 th {
-  color: var(--muted);
-  font-weight: 600;
+  background: var(--yellow-soft);
+  color: var(--ink);
+  font-weight: 700;
   font-size: 0.8rem;
 }
 
 td.num {
   text-align: right;     /* numbers line up nicely when right-aligned */
+  font-variant-numeric: tabular-nums;
 }
 
 /* Coloured cells in the history table */
-.cell-safe    { background: #e7f6ee; }
-.cell-caution { background: #fff6dc; }
-.cell-danger  { background: #fde8e8; color: #8a1f1f; font-weight: 700; }
-.cell-info    { background: #e8f0fb; }
+.cell-safe    { background: var(--safe-bg);    color: var(--safe-ink); }
+.cell-caution { background: var(--caution-bg); color: var(--caution-ink); font-weight: 600; }
+.cell-danger  { background: var(--danger-bg);  color: var(--danger-ink); font-weight: 700; }
+.cell-info    { background: var(--info-bg);    color: var(--info-ink); }
 
 /* Small delete button inside the table */
 button.delete-btn {
   width: auto;
-  padding: 4px 10px;
+  min-height: 36px;
+  padding: 4px 12px;
   font-size: 0.9rem;
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 button.delete-btn:hover {
-  background: #fde8e8;
-  color: #b02a2a;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-color: #f1b9b9;
 }
 
 /* Export + Delete all, under the table */
 .history-buttons {
   margin-top: 16px;
-  flex-wrap: wrap;       /* on narrow phones the buttons stack */
+  flex-wrap: wrap;
 }
 
-/* ===== Trends chart (Level 4) ===== */
+/* "Delete all" button */
+button.danger-btn {
+  background: white;
+  color: var(--danger-ink);
+  border: 2px solid #efc0c0;
+  font-size: 0.98rem;
+}
+
+button.danger-btn:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+/* ===== Trends chart ===== */
 .chart-controls {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .chart-controls label {
-  flex: 1 1 180px;       /* each dropdown at least 180px, sharing the row */
-  margin-top: 8px;
+  flex: 1 1 200px;       /* each dropdown at least 200px, sharing the row */
+  margin-top: 4px;
 }
 
 select {
   display: block;
-  width: 100%;
-  margin-top: 4px;
-  padding: 10px;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
+  cursor: pointer;
 }
 
 .chart-box {
   position: relative;
-  height: 260px;
+  height: 270px;
+  background: #fffdf6;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 
 .chart-box canvas {
@@ -331,23 +483,90 @@ select {
   height: 100%;
 }
 
-/* "Delete all" button */
-button.danger-btn {
-  background: white;
-  color: #b02a2a;
-  border: 1px solid #e3b4b4;
-  font-size: 0.95rem;
-  padding: 10px;
-}
-
-button.danger-btn:hover {
-  background: #fde8e8;
-}
-
 /* ===== Footer ===== */
 .footer {
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;
-  padding: 16px;
+  padding: 8px 20px 32px;
+}
+
+.footer p {
+  margin: 4px 0;
+}
+
+.footer strong {
+  color: var(--ink);
+}
+
+/* "✓ Ready to use offline" as a small yellow pill */
+#offline-status:not(:empty) {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ===== Wider screens (tablets, laptops) ===== */
+@media (min-width: 640px) {
+  .fields {
+    grid-template-columns: 1fr 1fr;   /* two boxes side by side */
+  }
+
+  .card {
+    padding: 28px 32px;
+  }
+
+  .header {
+    padding: 36px 24px 40px;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* ===== Small phones ===== */
+@media (max-width: 420px) {
+  .container {
+    padding: 14px 12px 4px;
+  }
+
+  .card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .header {
+    padding: 20px 16px 22px;
+    border-radius: 0 0 22px 22px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+  }
+
+  /* Buttons stack on top of each other */
+  .button-row {
+    flex-direction: column;
+  }
+}
+
+/* Respect people who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

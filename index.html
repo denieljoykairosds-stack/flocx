@@ -11,16 +11,29 @@
 
   <!-- Level 5: makes FlocX installable like an app -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1f5f4a">              <!-- colour of the phone's top bar -->
+  <meta name="theme-color" content="#ffc62e">              <!-- colour of the phone's top bar -->
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">  <!-- icon on iPhone home screen -->
 </head>
 <body>
 
-  <!-- ===== HEADER: the top bar with the app name ===== -->
+  <!-- ===== HEADER: yellow band with the logo and app name ===== -->
   <header class="header">
-    <h1>FlocX</h1>
-    <p class="tagline">Water quality checker for biofloc systems</p>
+    <div class="header-inner">
+      <!-- Logo: a dark tile with floc particles, drawn with SVG (no image file needed) -->
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="14" fill="#1f1a10"/>
+        <circle cx="15" cy="30" r="5" fill="#ffc62e"/>
+        <circle cx="27" cy="34" r="3.5" fill="#ffc62e" opacity="0.75"/>
+        <circle cx="33" cy="22" r="6" fill="#ffc62e"/>
+        <circle cx="21" cy="17" r="2.8" fill="#ffc62e" opacity="0.6"/>
+        <circle cx="37" cy="35" r="2.2" fill="#ffc62e" opacity="0.5"/>
+      </svg>
+      <div>
+        <h1>FlocX</h1>
+        <p class="tagline">Water quality checker for biofloc systems</p>
+      </div>
+    </div>
   </header>
 
   <main class="container">
@@ -32,62 +45,89 @@
         FlocX will tell you if each value is <strong>safe</strong>, needs
         <strong>caution</strong>, or is in <strong>danger</strong>.
       </p>
+      <!-- Small colour key, so users learn the three colours -->
+      <ul class="legend-key" aria-hidden="true">
+        <li><span class="dot dot-safe"></span>Safe</li>
+        <li><span class="dot dot-caution"></span>Caution</li>
+        <li><span class="dot dot-danger"></span>Danger</li>
+      </ul>
     </section>
 
     <!-- ===== THE FORM: where the user types readings ===== -->
+    <!-- Each label + box sits in a "field" div, so they stay together on wide screens -->
     <form id="reading-form" class="card">
 
       <!-- Group 1: tank info -->
       <fieldset>
         <legend>Tank</legend>
-        <label for="tank">Tank / pond name</label>
-        <input type="text" id="tank" placeholder="e.g. Tank 1">
-
-        <!-- datetime-local shows a date + time picker. app.js fills in "now" automatically. -->
-        <label for="time">Date and time of test</label>
-        <input type="datetime-local" id="time">
+        <div class="fields">
+          <div class="field">
+            <label for="tank">Tank / pond name</label>
+            <input type="text" id="tank" placeholder="e.g. Tank 1">
+          </div>
+          <div class="field">
+            <!-- datetime-local shows a date + time picker. app.js fills in "now" automatically. -->
+            <label for="time">Date and time of test</label>
+            <input type="datetime-local" id="time">
+          </div>
+        </div>
       </fieldset>
 
       <!-- Group 2: the basic water parameters -->
       <fieldset>
         <legend>Basic water quality</legend>
-
-        <label for="temp">Temperature <span class="unit">°C</span></label>
-        <input type="number" id="temp" step="0.1" placeholder="e.g. 28">
-
-        <label for="ph">pH</label>
-        <input type="number" id="ph" step="0.01" placeholder="e.g. 7.5">
-
-        <label for="do">Dissolved oxygen (DO) <span class="unit">mg/L</span></label>
-        <input type="number" id="do" step="0.1" placeholder="e.g. 5.5">
-
-        <label for="salinity">Salinity <span class="unit">ppt</span></label>
-        <input type="number" id="salinity" step="0.1" placeholder="e.g. 15">
+        <div class="fields">
+          <div class="field">
+            <label for="temp">Temperature <span class="unit">°C</span></label>
+            <input type="number" id="temp" step="0.1" inputmode="decimal" placeholder="e.g. 28">
+          </div>
+          <div class="field">
+            <label for="ph">pH</label>
+            <input type="number" id="ph" step="0.01" inputmode="decimal" placeholder="e.g. 7.5">
+          </div>
+          <div class="field">
+            <label for="do">Dissolved oxygen (DO) <span class="unit">mg/L</span></label>
+            <input type="number" id="do" step="0.1" inputmode="decimal" placeholder="e.g. 5.5">
+          </div>
+          <div class="field">
+            <label for="salinity">Salinity <span class="unit">ppt</span></label>
+            <input type="number" id="salinity" step="0.1" inputmode="decimal" placeholder="e.g. 15">
+          </div>
+        </div>
       </fieldset>
 
       <!-- Group 3: nitrogen compounds (fish waste) -->
       <fieldset>
         <legend>Nitrogen</legend>
-
-        <label for="tan">Total ammonia nitrogen (TAN) <span class="unit">mg/L</span></label>
-        <input type="number" id="tan" step="0.01" placeholder="e.g. 0.5">
-
-        <label for="nitrite">Nitrite (NO₂⁻-N) <span class="unit">mg/L</span></label>
-        <input type="number" id="nitrite" step="0.01" placeholder="e.g. 0.2">
-
-        <label for="nitrate">Nitrate (NO₃⁻-N) <span class="unit">mg/L</span></label>
-        <input type="number" id="nitrate" step="0.1" placeholder="e.g. 50">
+        <div class="fields">
+          <div class="field">
+            <label for="tan">Total ammonia nitrogen (TAN) <span class="unit">mg/L</span></label>
+            <input type="number" id="tan" step="0.01" inputmode="decimal" placeholder="e.g. 0.5">
+          </div>
+          <div class="field">
+            <label for="nitrite">Nitrite (NO₂⁻-N) <span class="unit">mg/L</span></label>
+            <input type="number" id="nitrite" step="0.01" inputmode="decimal" placeholder="e.g. 0.2">
+          </div>
+          <div class="field">
+            <label for="nitrate">Nitrate (NO₃⁻-N) <span class="unit">mg/L</span></label>
+            <input type="number" id="nitrate" step="0.1" inputmode="decimal" placeholder="e.g. 50">
+          </div>
+        </div>
       </fieldset>
 
       <!-- Group 4: parameters special to biofloc -->
       <fieldset>
         <legend>Biofloc</legend>
-
-        <label for="alkalinity">Alkalinity <span class="unit">mg/L as CaCO₃</span></label>
-        <input type="number" id="alkalinity" step="1" placeholder="e.g. 150">
-
-        <label for="floc">Floc volume (Imhoff cone) <span class="unit">mL/L</span></label>
-        <input type="number" id="floc" step="0.1" placeholder="e.g. 10">
+        <div class="fields">
+          <div class="field">
+            <label for="alkalinity">Alkalinity <span class="unit">mg/L as CaCO₃</span></label>
+            <input type="number" id="alkalinity" step="1" inputmode="decimal" placeholder="e.g. 150">
+          </div>
+          <div class="field">
+            <label for="floc">Floc volume (Imhoff cone) <span class="unit">mL/L</span></label>
+            <input type="number" id="floc" step="0.1" inputmode="decimal" placeholder="e.g. 10">
+          </div>
+        </div>
       </fieldset>
 
       <!-- The buttons. app.js listens for clicks on them using their ids. -->
@@ -105,7 +145,7 @@
 
     <!-- ===== HISTORY: saved readings. app.js builds the table. ===== -->
     <section class="card">
-      <h2 class="history-title">History</h2>
+      <h2 class="section-title">History</h2>
       <p class="muted small">Saved on this device only (in this browser).</p>
       <!-- This wrapper lets the wide table scroll sideways on phones -->
       <div class="table-wrap">
@@ -120,7 +160,7 @@
 
     <!-- ===== TRENDS: chart.js draws the chart on the <canvas> ===== -->
     <section class="card">
-      <h2 class="history-title">Trends</h2>
+      <h2 class="section-title">Trends</h2>
       <p class="muted small">Green band = safe range. Dots are coloured by status.</p>
       <div class="chart-controls">
         <label for="chart-param">Parameter
@@ -139,7 +179,7 @@
   </main>
 
   <footer class="footer">
-    <p>FlocX · Made for fishers and researchers</p>
+    <p><strong>FlocX</strong> · Made for fishers and researchers</p>
     <p>Guide values are general for biofloc systems. Always follow advice for your species.</p>
     <p id="offline-status"></p>  <!-- app.js writes "Ready to use offline" here -->
   </footer>
