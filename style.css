@@ -516,6 +516,94 @@ button.secondary:hover {
   color: var(--ink-soft);
 }
 
+/* ===== Suggestions (Feature 2) ===== */
+
+/* "What to do:" list inside each result box */
+.actions {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(31, 26, 16, 0.15);
+}
+
+.actions-title {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.actions ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.actions li {
+  margin: 4px 0;
+}
+
+/* Urgent actions: bold text, plus a red "URGENT" label */
+li.is-urgent {
+  font-weight: 700;
+}
+
+.urgent-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--danger);
+  color: white;              /* white on red (never white on yellow) */
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  vertical-align: 1px;
+}
+
+/* The "What to do now" box at the top of the results */
+.todo {
+  background: var(--yellow-tint);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px 10px;
+  margin-bottom: 18px;
+}
+
+.todo h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.todo ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.todo li {
+  margin: 0 0 10px;
+  padding-left: 2px;
+}
+
+.todo li::marker {
+  font-weight: 800;
+}
+
+/* "For: DO, TAN" under each action */
+.for-what {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.todo-more {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* Typing mistakes */
 .error-box {
   background: var(--danger-bg);

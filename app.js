@@ -112,7 +112,9 @@ function readForm() {
       band: {
         status: band.status,
         advice: band.advice + " At this pH and temperature, " + percent +
-                "% of your TAN is in the toxic NH₃ form."
+                "% of your TAN is in the toxic NH₃ form.",
+        urgent: band.urgent,     // keep the suggestions from data.js
+        steps: band.steps
       }
     });
   }
@@ -159,6 +161,12 @@ function showResults(results, errors) {
 
   resultsBox.appendChild(makeSummary(results));
 
+  // Feature 2: the combined "What to do now" list (only if something is wrong)
+  const todoBox = makeTodoBox(results);
+  if (todoBox) {
+    resultsBox.appendChild(todoBox);
+  }
+
   for (const r of results) {
     const label = STATUS_LABELS[r.band.status];
 
@@ -185,10 +193,118 @@ function showResults(results, errors) {
 
     row.appendChild(top);
     row.appendChild(advice);
+
+    // Feature 2: "What to do" list for caution and danger
+    const actions = makeActionList(r.band);
+    if (actions) {
+      row.appendChild(actions);
+    }
+
     resultsBox.appendChild(row);
   }
 
   resultsBox.scrollIntoView({ behavior: "smooth" });
+}
+
+
+/* ---------- Feature 2: suggestions ---------- */
+
+// Makes one list item: the action text, with a red URGENT label in front if needed
+function makeActionItem(actionKey, isUrgent) {
+  const item = document.createElement("li");
+  if (isUrgent) {
+    item.className = "is-urgent";
+    const tag = document.createElement("span");
+    tag.className = "urgent-tag";
+    tag.textContent = "URGENT";
+    item.appendChild(tag);
+  }
+  item.appendChild(document.createTextNode(ACTIONS[actionKey]));
+  return item;
+}
+
+// The "What to do" list inside one result box.
+// Urgent actions first, then the other steps. Returns null if there are none.
+function makeActionList(band) {
+  const urgent = band.urgent || [];   // "|| []" = use an empty list if missing
+  const steps = band.steps || [];
+  if (urgent.length === 0 && steps.length === 0) {
+    return null;
+  }
+
+  const box = document.createElement("div");
+  box.className = "actions";
+
+  const title = document.createElement("p");
+  title.className = "actions-title";
+  title.textContent = "What to do:";
+  box.appendChild(title);
+
+  const list = document.createElement("ul");
+  for (const key of urgent) list.appendChild(makeActionItem(key, true));
+  for (const key of steps) list.appendChild(makeActionItem(key, false));
+  box.appendChild(list);
+  return box;
+}
+
+// The "What to do now" box at the top: ALL actions from all results,
+// most important first, each action only once.
+//   priority 0 = urgent (danger)
+//   priority 1 = other steps for danger
+//   priority 2 = steps for caution
+function makeTodoBox(results) {
+  const todo = {};   // key -> { priority, forWhat: ["DO", "TAN"] }
+
+  function addAction(key, priority, paramShort) {
+    if (!todo[key]) {
+      todo[key] = { priority: priority, forWhat: [] };
+    }
+    // keep the MOST important priority if the same action appears twice
+    todo[key].priority = Math.min(todo[key].priority, priority);
+    if (!todo[key].forWhat.includes(paramShort)) {
+      todo[key].forWhat.push(paramShort);
+    }
+  }
+
+  for (const r of results) {
+    const isDanger = r.band.status === "danger";
+    for (const key of r.band.urgent || []) addAction(key, 0, r.param.short);
+    for (const key of r.band.steps || []) addAction(key, isDanger ? 1 : 2, r.param.short);
+  }
+
+  // Turn the object into a list and sort it: most important first
+  const keys = Object.keys(todo);
+  if (keys.length === 0) {
+    return null;   // everything is safe: no box
+  }
+  keys.sort((a, b) => todo[a].priority - todo[b].priority);
+
+  const box = document.createElement("div");
+  box.className = "todo";
+
+  const title = document.createElement("h3");
+  title.textContent = "What to do now";
+  box.appendChild(title);
+
+  // Show at most 6, so the list stays short and clear
+  const list = document.createElement("ol");
+  for (const key of keys.slice(0, 6)) {
+    const item = makeActionItem(key, todo[key].priority === 0);
+    const forWhat = document.createElement("span");
+    forWhat.className = "for-what";
+    forWhat.textContent = "For: " + todo[key].forWhat.join(", ");
+    item.appendChild(forWhat);
+    list.appendChild(item);
+  }
+  box.appendChild(list);
+
+  if (keys.length > 6) {
+    const more = document.createElement("p");
+    more.className = "todo-more";
+    more.textContent = "More suggestions are in each result below.";
+    box.appendChild(more);
+  }
+  return box;
 }
 
 // Adds a small line of text to the results box
@@ -219,7 +335,7 @@ function makeSummary(results) {
     summary.textContent = prefix + "🔴 " + dangerCount + " problem(s) need action now.";
   } else if (cautionCount > 0) {
     summary.classList.add("caution");
-    summary.textContent = prefix + "🟡 " + cautionCount + " value(s) to watch.";
+    summary.textContent = prefix + "🟠 " + cautionCount + " value(s) to watch.";
   } else {
     summary.classList.add("safe");
     summary.textContent = prefix + "🟢 All checked values look good.";

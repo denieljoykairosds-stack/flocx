@@ -18,7 +18,7 @@
    ============================================================ */
 
 // Change this name if you ever want to force-delete the old cache
-const CACHE_NAME = "flocx-v3";
+const CACHE_NAME = "flocx-v4";
 
 // Every file the app needs to work
 const APP_FILES = [
