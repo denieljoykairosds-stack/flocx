@@ -158,11 +158,64 @@ function loadCalculatorSettings() {
 }
 
 
+/* ---------- Feature 5: use the latest feed from the feed log ----------
+   The "Use feed from" dropdown lists each tank's latest feed entry.
+   Picking a tank fills "Daily feed". Typing your own number switches
+   the dropdown to "Type my own". (loadFeed etc. are in feedlog.js) */
+
+const cnSource = document.getElementById("cn-source");
+const cnSourceRow = document.getElementById("cn-source-row");
+
+// Fill the dropdown. preferTank = a tank to select (e.g. the one just saved).
+function fillFeedSource(preferTank) {
+  const latest = latestFeedByTank();
+  // Most recently fed tank first
+  const tanks = Object.keys(latest).sort((a, b) => latest[b].date.localeCompare(latest[a].date));
+
+  cnSourceRow.hidden = tanks.length === 0;   // no feed saved yet: hide the row
+  const previous = cnSource.value;
+  const firstTime = cnSource.options.length === 0;
+
+  cnSource.innerHTML = "";
+  cnSource.add(new Option("Type my own", ""));
+  for (const tank of tanks) {
+    const entry = latest[tank];
+    cnSource.add(new Option(tank + ": " + entry.kg + " kg (" + formatDay(entry.date) + ")", tank));
+  }
+
+  // Which one to select?
+  if (preferTank && tanks.includes(preferTank)) {
+    cnSource.value = preferTank;            // the tank just saved
+  } else if (firstTime && tanks.length > 0 && cnFeed.value === "") {
+    cnSource.value = tanks[0];              // page just opened: newest feed
+  } else if (tanks.includes(previous)) {
+    cnSource.value = previous;              // keep the user's choice
+  } else {
+    cnSource.value = "";
+  }
+  useFeedSource();
+}
+
+// Copy the chosen tank's latest feed into "Daily feed"
+function useFeedSource() {
+  const tank = cnSource.value;
+  if (tank === "") return;                  // "Type my own": leave the box alone
+  cnFeed.value = latestFeedByTank()[tank].kg;
+  updateCalculator();
+}
+
+cnSource.addEventListener("change", useFeedSource);
+
+
 // Recalculate every time a box changes ("input" fires on every key press)
-cnFeed.addEventListener("input", updateCalculator);
+cnFeed.addEventListener("input", () => {
+  cnSource.value = "";                      // the user typed their own number
+  updateCalculator();
+});
 cnProtein.addEventListener("input", updateCalculator);
 cnTarget.addEventListener("input", updateCalculator);
 
 // When the page opens
 loadCalculatorSettings();
 updateCalculator();
+fillFeedSource();

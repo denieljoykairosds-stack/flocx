@@ -421,6 +421,9 @@ function showHistory() {
   // saved readings, so redraw them too
   updateChart();
   updateDashboard();
+  // Feature 5: new tank names become suggestions. feedlog.js loads after
+  // app.js, so the first time the page opens this function doesn't exist yet.
+  if (typeof updateTankList === "function") updateTankList();
 
   if (readings.length === 0) {
     historyEmpty.style.display = "block";

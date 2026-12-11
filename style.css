@@ -708,6 +708,39 @@ li.is-urgent {
   margin-top: 18px;
 }
 
+/* ===== Feed log (Feature 5) ===== */
+.feed-actions {
+  margin-top: 16px;
+}
+
+.feed-msg {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--safe);
+}
+
+.feed-msg:empty {
+  display: none;
+}
+
+/* "Use feed from" dropdown above the calculator boxes */
+.cn-source {
+  margin-bottom: 4px;
+}
+
+.cn-source[hidden] {
+  display: none;
+}
+
+/* "Feed log" heading inside the History card */
+.sub-title {
+  margin: 28px 0 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
 .calc-output > p {
   margin: 0;
 }

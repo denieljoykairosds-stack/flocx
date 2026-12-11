@@ -76,9 +76,10 @@
            this phone or computer, in this browser.</p>
       </li>
       <li>
-        <h3>Work out how much molasses to add</h3>
-        <p>In the <strong>Molasses calculator</strong>, type your daily feed (kg) and the
-           feed's protein %. Keep the C:N ratio at 15 unless your adviser says otherwise.
+        <h3>Record feed and work out molasses</h3>
+        <p>In the <strong>Feed log</strong>, save how many kg of feed each tank got today.
+           The <strong>Molasses calculator</strong> then fills in the latest feed for you
+           (or type your own); add the feed's protein %. Keep the C:N ratio at 15 unless your adviser says otherwise.
            FlocX shows how much molasses to add per day, and how it worked it out.</p>
       </li>
       <li>
@@ -146,7 +147,8 @@
         <div class="fields">
           <div class="field">
             <label for="tank">Tank / pond name</label>
-            <input type="text" id="tank" placeholder="e.g. Tank 1">
+            <!-- list="tank-list" suggests tank names already used (feedlog.js fills the list) -->
+            <input type="text" id="tank" list="tank-list" placeholder="e.g. Tank 1">
           </div>
           <div class="field">
             <!-- datetime-local shows a date + time picker. app.js fills in "now" automatically. -->
@@ -226,10 +228,44 @@
       <p class="muted">Your results will appear here.</p>
     </section>
 
+    <!-- ===== FEED LOG: feedlog.js saves one feed amount per tank per day ===== -->
+    <section class="card">
+      <h2 class="section-title">Feed log</h2>
+      <p class="muted small">Record how much feed each tank got today. The molasses calculator uses it.</p>
+
+      <div class="fields calc-fields">
+        <div class="field">
+          <label for="feed-tank">Tank / pond name</label>
+          <input type="text" id="feed-tank" list="tank-list" placeholder="e.g. Tank 1">
+        </div>
+        <div class="field">
+          <label for="feed-date">Date</label>
+          <input type="date" id="feed-date">
+        </div>
+        <div class="field">
+          <label for="feed-kg">Feed given <span class="unit">kg</span></label>
+          <input type="number" id="feed-kg" step="0.1" inputmode="decimal" placeholder="e.g. 12">
+        </div>
+      </div>
+      <div class="button-row feed-actions">
+        <button type="button" id="feed-save-btn">Save feed</button>
+      </div>
+      <p id="feed-msg" class="feed-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- Tank names already used, suggested in every "Tank" box (filled by feedlog.js) -->
+    <datalist id="tank-list"></datalist>
+
     <!-- ===== MOLASSES CALCULATOR: calculator.js does the maths as you type ===== -->
     <section class="card calc">
       <h2 class="section-title">Molasses calculator (C:N ratio)</h2>
       <p class="muted small">How much molasses to add each day so the floc bacteria have enough carbon.</p>
+
+      <!-- Feature 5: fill "Daily feed" from the feed log (hidden until there is feed saved) -->
+      <div id="cn-source-row" class="field cn-source" hidden>
+        <label for="cn-source">Use feed from</label>
+        <select id="cn-source"></select>
+      </div>
 
       <div class="fields calc-fields">
         <div class="field">
@@ -270,6 +306,13 @@
         <button type="button" id="export-btn" class="secondary">Export to CSV (Excel)</button>
         <button type="button" id="clear-btn" class="danger-btn">Delete all history</button>
       </div>
+
+      <!-- Feature 5: feed history (feedlog.js builds this table) -->
+      <h3 class="sub-title">Feed log</h3>
+      <div class="table-wrap">
+        <table id="feed-table"></table>
+      </div>
+      <p id="feed-empty" class="muted">No feed recorded yet.</p>
     </section>
 
     <!-- ===== TRENDS: chart.js draws the chart on the <canvas> ===== -->
@@ -305,6 +348,7 @@
   <script src="chart.js"></script>
   <script src="dashboard.js"></script>
   <script src="app.js"></script>
+  <script src="feedlog.js"></script>
   <script src="calculator.js"></script>
   <script src="tutorial.js"></script>
 
