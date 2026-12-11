@@ -29,12 +29,78 @@
         <circle cx="21" cy="17" r="2.8" fill="#ffc62e" opacity="0.6"/>
         <circle cx="37" cy="35" r="2.2" fill="#ffc62e" opacity="0.5"/>
       </svg>
-      <div>
+      <div class="brand-text">
         <h1>FlocX</h1>
         <p class="tagline">Water quality checker for biofloc systems</p>
       </div>
+      <!-- Opens the step-by-step guide (tutorial.js) -->
+      <button type="button" id="help-btn" class="help-btn">
+        <span aria-hidden="true">?</span> How to use
+      </button>
     </div>
   </header>
+
+  <!-- ===== HOW-TO-USE GUIDE =====
+       <dialog> is a built-in pop-up box. tutorial.js opens and closes it. -->
+  <dialog id="guide" class="guide" aria-labelledby="guide-title">
+    <div class="guide-head">
+      <h2 id="guide-title">How to use FlocX</h2>
+      <button type="button" id="guide-close" class="icon-btn" aria-label="Close guide">✕</button>
+    </div>
+
+    <ol class="guide-steps">
+      <li>
+        <h3>Test your water</h3>
+        <p>Use your test kits or meters. Test at about the same time each day.
+           Dissolved oxygen is lowest at dawn, so test it early in the morning.</p>
+      </li>
+      <li>
+        <h3>Enter your values</h3>
+        <p>Type the tank name, then the numbers you measured. Leave a box empty if you
+           did not test it. Fill in <strong>TAN, pH and temperature</strong> to also get
+           the toxic ammonia (NH₃) calculated.</p>
+      </li>
+      <li>
+        <h3>Read the results</h3>
+        <p>Press <strong>Check water</strong>.
+           <span class="chip chip-safe">Green = safe</span>
+           <span class="chip chip-caution">Orange = caution</span>
+           <span class="chip chip-danger">Red = danger</span>
+           The biggest problems are shown first, with advice on what to do.</p>
+      </li>
+      <li>
+        <h3>Save the reading</h3>
+        <p>Press <strong>Save reading</strong> to keep it. Readings are saved only on
+           this phone or computer, in this browser.</p>
+      </li>
+      <li>
+        <h3>Look at history and trends</h3>
+        <p><strong>History</strong> lists all saved readings (tap ✕ to delete one).
+           In <strong>Trends</strong>, pick a parameter and a tank to see a chart.
+           The green band is the safe range.</p>
+      </li>
+      <li>
+        <h3>Back up with CSV</h3>
+        <p>Press <strong>Export to CSV</strong> to download your readings as a file you
+           can open in Excel. Do this often: clearing the browser's data also
+           erases your history.</p>
+      </li>
+      <li>
+        <h3>Install on your phone</h3>
+        <p><strong>Android (Chrome):</strong> menu ⋮ → <em>Install app</em>.<br>
+           <strong>iPhone (Safari):</strong> Share button → <em>Add to Home Screen</em>.<br>
+           Open it once with internet. After that it works without signal.</p>
+      </li>
+    </ol>
+
+    <div class="guide-foot">
+      <label class="check">
+        <input type="checkbox" id="guide-hide">
+        Don't show again
+      </label>
+      <button type="button" id="guide-ok">Got it</button>
+    </div>
+  </dialog>
 
   <main class="container">
 
@@ -189,6 +255,7 @@
   <script src="data.js"></script>
   <script src="chart.js"></script>
   <script src="app.js"></script>
+  <script src="tutorial.js"></script>
 
 </body>
 </html>

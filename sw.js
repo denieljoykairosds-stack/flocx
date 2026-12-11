@@ -18,7 +18,7 @@
    ============================================================ */
 
 // Change this name if you ever want to force-delete the old cache
-const CACHE_NAME = "flocx-v2";
+const CACHE_NAME = "flocx-v3";
 
 // Every file the app needs to work
 const APP_FILES = [
@@ -28,6 +28,7 @@ const APP_FILES = [
   "./data.js",
   "./chart.js",
   "./app.js",
+  "./tutorial.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
