@@ -697,6 +697,78 @@ li.is-urgent {
   color: var(--muted);
 }
 
+/* ===== Molasses calculator (Feature 4) ===== */
+
+/* Three boxes in a row when there is room, otherwise they wrap */
+.fields.calc-fields {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.calc-output {
+  margin-top: 18px;
+}
+
+.calc-output > p {
+  margin: 0;
+}
+
+/* The big answer in a yellow box (dark text on yellow) */
+.calc-answer {
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.calc-answer strong {
+  font-size: 1.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.calc-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.calc-output > .calc-steps-title {
+  margin: 16px 0 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.calc-steps {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-steps li {
+  margin: 3px 0;
+}
+
+.calc-output > .calc-tip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--yellow-soft);
+  font-size: 0.9rem;
+}
+
+.calc-notes {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 /* Typing mistakes */
 .error-box {
   background: var(--danger-bg);

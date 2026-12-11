@@ -76,6 +76,12 @@
            this phone or computer, in this browser.</p>
       </li>
       <li>
+        <h3>Work out how much molasses to add</h3>
+        <p>In the <strong>Molasses calculator</strong>, type your daily feed (kg) and the
+           feed's protein %. Keep the C:N ratio at 15 unless your adviser says otherwise.
+           FlocX shows how much molasses to add per day, and how it worked it out.</p>
+      </li>
+      <li>
         <h3>Check the dashboard, history and trends</h3>
         <p>The <strong>Dashboard</strong> at the top shows each tank's latest status and
            how many days ago it was tested.
@@ -220,6 +226,37 @@
       <p class="muted">Your results will appear here.</p>
     </section>
 
+    <!-- ===== MOLASSES CALCULATOR: calculator.js does the maths as you type ===== -->
+    <section class="card calc">
+      <h2 class="section-title">Molasses calculator (C:N ratio)</h2>
+      <p class="muted small">How much molasses to add each day so the floc bacteria have enough carbon.</p>
+
+      <div class="fields calc-fields">
+        <div class="field">
+          <label for="cn-feed">Daily feed <span class="unit">kg</span></label>
+          <input type="number" id="cn-feed" step="0.1" inputmode="decimal" placeholder="e.g. 10">
+        </div>
+        <div class="field">
+          <label for="cn-protein">Feed protein <span class="unit">%</span></label>
+          <input type="number" id="cn-protein" step="1" inputmode="decimal" placeholder="e.g. 35">
+        </div>
+        <div class="field">
+          <label for="cn-target">Target C:N ratio</label>
+          <input type="number" id="cn-target" step="1" inputmode="decimal" value="15">
+        </div>
+      </div>
+
+      <!-- The answer and the step-by-step working -->
+      <div id="cn-output" class="calc-output">
+        <p class="muted">Type the daily feed and protein % to see the result.</p>
+      </div>
+
+      <p class="calc-notes">
+        Assumptions: feed is about 50% carbon, molasses about 40% carbon,
+        1 litre of molasses ≈ 1.4 kg. Real molasses varies.
+      </p>
+    </section>
+
     <!-- ===== HISTORY: saved readings. app.js builds the table. ===== -->
     <section class="card">
       <h2 class="section-title">History</h2>
@@ -268,6 +305,7 @@
   <script src="chart.js"></script>
   <script src="dashboard.js"></script>
   <script src="app.js"></script>
+  <script src="calculator.js"></script>
   <script src="tutorial.js"></script>
 
 </body>
