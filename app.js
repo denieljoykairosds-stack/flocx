@@ -417,8 +417,10 @@ function showHistory() {
 
   historyTable.innerHTML = "";
 
-  // The chart (chart.js) uses the same saved readings, so redraw it too
+  // The chart (chart.js) and dashboard (dashboard.js) use the same
+  // saved readings, so redraw them too
   updateChart();
+  updateDashboard();
 
   if (readings.length === 0) {
     historyEmpty.style.display = "block";

@@ -76,8 +76,10 @@
            this phone or computer, in this browser.</p>
       </li>
       <li>
-        <h3>Look at history and trends</h3>
-        <p><strong>History</strong> lists all saved readings (tap ✕ to delete one).
+        <h3>Check the dashboard, history and trends</h3>
+        <p>The <strong>Dashboard</strong> at the top shows each tank's latest status and
+           how many days ago it was tested.
+           <strong>History</strong> lists all saved readings (tap ✕ to delete one).
            In <strong>Trends</strong>, pick a parameter and a tank to see a chart.
            The green band is the safe range.</p>
       </li>
@@ -105,6 +107,13 @@
   </dialog>
 
   <main class="container">
+
+    <!-- ===== DASHBOARD: latest status of every tank. dashboard.js fills it. ===== -->
+    <section class="card dashboard">
+      <h2 class="section-title">Dashboard</h2>
+      <p id="dash-summary" class="muted small">No saved readings yet. Check and save your first reading below.</p>
+      <div id="dash-tiles" class="dash-tiles"></div>
+    </section>
 
     <!-- ===== INTRO CARD ===== -->
     <section class="card intro">
@@ -253,9 +262,11 @@
   </footer>
 
   <!-- JavaScript files. Order matters:
-       data.js first (ranges), then chart.js (defines updateChart), then app.js (starts everything). -->
+       data.js first (ranges), then chart.js and dashboard.js (define updateChart / updateDashboard),
+       then app.js (starts everything), then tutorial.js (the guide). -->
   <script src="data.js"></script>
   <script src="chart.js"></script>
+  <script src="dashboard.js"></script>
   <script src="app.js"></script>
   <script src="tutorial.js"></script>
 

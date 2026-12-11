@@ -288,6 +288,99 @@ button.icon-btn:hover {
   border: 1px solid var(--border);
 }
 
+/* ===== Dashboard (Feature 3) ===== */
+.dashboard .small {
+  margin-bottom: 12px;
+}
+
+/* Tiles sit side by side when there is room, one per row on phones */
+.dash-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dash-tiles:empty {
+  display: none;
+}
+
+.tank-tile {
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--border);   /* coloured by status below */
+  border-radius: var(--radius-sm);
+  padding: 12px 14px 14px;
+  background: white;
+}
+
+.tile-safe    { border-top-color: var(--safe); }
+.tile-caution { border-top-color: var(--caution); }
+.tile-danger  { border-top-color: var(--danger); }
+.tile-info    { border-top-color: var(--info); }
+
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tile-top h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;   /* long tank names wrap instead of overflowing */
+}
+
+.status-pill {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-safe    { background: var(--safe-bg);    color: var(--safe-ink); }
+.pill-caution { background: var(--caution-bg); color: var(--caution-ink); }
+.pill-danger  { background: var(--danger-bg);  color: var(--danger-ink); }
+.pill-info    { background: var(--info-bg);    color: var(--info-ink); }
+
+.tile-when {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.tile-stale {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--caution-bg);
+  color: var(--caution-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Small value labels like "DO 3.6 mg/L" */
+.vchip {
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vchip-safe    { background: var(--safe-bg);    color: var(--safe-ink); }
+.vchip-caution { background: var(--caution-bg); color: var(--caution-ink); }
+.vchip-danger  { background: var(--danger-bg);  color: var(--danger-ink); font-weight: 800; }
+.vchip-info    { background: var(--info-bg);    color: var(--info-ink); }
+
 /* The intro card is light yellow, so it stands out a little */
 .intro {
   background: var(--yellow-soft);
