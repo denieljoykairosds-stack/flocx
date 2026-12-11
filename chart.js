@@ -27,11 +27,18 @@ const CHART_COLORS = {
   safeBand: "rgba(30, 143, 80, 0.12)" // light green safe band
 };
 
-// Fill the "Parameter" dropdown once: every parameter + the calculated NH₃
-for (const id in PARAMETERS) {
-  chartParamSelect.add(new Option(PARAMETERS[id].name, id));
+// Fill the "Parameter" dropdown: every parameter + the calculated NH₃.
+// Feature 7: lang.js calls this again when the language changes (keeps the choice).
+function fillChartParams() {
+  const chosen = chartParamSelect.value;
+  chartParamSelect.innerHTML = "";
+  for (const id in PARAMETERS) {
+    chartParamSelect.add(new Option(PARAMETERS[id].name, id));
+  }
+  chartParamSelect.add(new Option(AMMONIA_NH3.name, "nh3"));
+  if (chosen) chartParamSelect.value = chosen;
 }
-chartParamSelect.add(new Option(AMMONIA_NH3.name, "nh3"));
+fillChartParams();
 
 // Redraw when the user picks something else, or resizes the window
 chartParamSelect.addEventListener("change", updateChart);
@@ -92,8 +99,8 @@ function updateChart() {
     chartBox.style.display = "none";
     chartEmpty.style.display = "block";
     chartEmpty.textContent = tanks.length === 0
-      ? "Save some readings to see trends here."
-      : "No " + param.name + " readings saved for " + chosenTank + " yet.";
+      ? t("chartNoData")
+      : t("chartNoParam", { param: param.name, tank: chosenTank });
     return;
   }
   chartBox.style.display = "block";
@@ -176,11 +183,11 @@ function drawChart(points, param) {
   // --- Unit at the top left ---
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(param.unit || "pH units", 4, 14);
+  ctx.fillText(param.unit || t("phUnits"), 4, 14);
 
   // --- Dates along the bottom (first, middle and last) ---
   ctx.textBaseline = "top";
-  const dateText = t => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  const dateText = t => new Date(t).toLocaleDateString(dateLocale(), { day: "numeric", month: "short" });
   const datesToShow = points.length > 2
     ? [points[0], points[Math.floor(points.length / 2)], points[points.length - 1]]
     : points;

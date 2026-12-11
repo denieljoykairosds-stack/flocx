@@ -45,11 +45,17 @@ showHistory();
 // Service workers only work on a real website (http/https), not when
 // you double-click index.html, so we skip it for "file:" pages.
 const offlineStatus = document.getElementById("offline-status");
+let offlineReady = false;
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js")
     .then(() => navigator.serviceWorker.ready)
-    .then(() => { offlineStatus.textContent = "✓ Ready to use offline"; })
+    .then(() => { offlineReady = true; showOfflineStatus(); })
     .catch(() => { offlineStatus.textContent = ""; });
+}
+
+// Feature 7: also called by lang.js when the language changes
+function showOfflineStatus() {
+  offlineStatus.textContent = offlineReady ? t("offline") : "";
 }
 
 
@@ -91,8 +97,8 @@ function readForm() {
     if (isNaN(value) || value < param.limits.min || value > param.limits.max) {
       // (pH has no unit, so we only add a space + unit when there is one)
       const unitText = param.unit ? " " + param.unit : "";
-      errors.push(param.name + " must be between " + param.limits.min +
-                  " and " + param.limits.max + unitText + ".");
+      errors.push(t("errMustBe", { name: param.name, min: param.limits.min,
+                                   max: param.limits.max, unit: unitText }));
       input.classList.add("input-error");
       continue;
     }
@@ -111,8 +117,7 @@ function readForm() {
       value: roundTo(nh3.nh3n, 3),
       band: {
         status: band.status,
-        advice: band.advice + " At this pH and temperature, " + percent +
-                "% of your TAN is in the toxic NH₃ form.",
+        advice: band.advice + " " + t("nh3Pct", { p: percent }),
         urgent: band.urgent,     // keep the suggestions from data.js
         steps: band.steps
       }
@@ -130,13 +135,18 @@ function checkWater() {
 
 // Builds the results on the page
 function showResults(results, errors) {
-  resultsBox.innerHTML = "<h2>Results</h2>";
+  resultsBox.innerHTML = "";
+  const heading = document.createElement("h2");
+  heading.textContent = t("resultsTitle");
+  resultsBox.appendChild(heading);
 
   // Typing mistakes first
   if (errors.length > 0) {
     const errorBox = document.createElement("div");
     errorBox.className = "error-box";
-    errorBox.innerHTML = "<strong>Please check these values:</strong>";
+    const strong = document.createElement("strong");
+    strong.textContent = t("checkValues");
+    errorBox.appendChild(strong);
     const list = document.createElement("ul");
     for (const message of errors) {
       const item = document.createElement("li");
@@ -149,7 +159,7 @@ function showResults(results, errors) {
 
   if (results.length === 0) {
     if (errors.length === 0) {
-      addMessage("Type at least one reading, then press Check water.", "muted");
+      addMessage(t("typeOne"), "muted");
     }
     resultsBox.scrollIntoView({ behavior: "smooth" });
     return;
@@ -206,6 +216,23 @@ function showResults(results, errors) {
   resultsBox.scrollIntoView({ behavior: "smooth" });
 }
 
+// Feature 7: when the language changes, redo the check in the new language
+// (if values are still typed in), otherwise show the first message again.
+function resetResults() {
+  const anyTyped = Object.keys(PARAMETERS).some(id => document.getElementById(id).value.trim() !== "");
+  const resultsShown = resultsBox.querySelector(".result-row, .error-box");
+  if (anyTyped && resultsShown) {
+    const form = readForm();
+    showResults(form.results, form.errors);
+    return;
+  }
+  resultsBox.innerHTML = "";
+  const heading = document.createElement("h2");
+  heading.textContent = t("resultsTitle");
+  resultsBox.appendChild(heading);
+  addMessage(t("resultsEmpty"), "muted");
+}
+
 
 /* ---------- Feature 2: suggestions ---------- */
 
@@ -216,7 +243,7 @@ function makeActionItem(actionKey, isUrgent) {
     item.className = "is-urgent";
     const tag = document.createElement("span");
     tag.className = "urgent-tag";
-    tag.textContent = "URGENT";
+    tag.textContent = t("urgent");
     item.appendChild(tag);
   }
   item.appendChild(document.createTextNode(ACTIONS[actionKey]));
@@ -237,7 +264,7 @@ function makeActionList(band) {
 
   const title = document.createElement("p");
   title.className = "actions-title";
-  title.textContent = "What to do:";
+  title.textContent = t("whatToDo");
   box.appendChild(title);
 
   const list = document.createElement("ul");
@@ -283,7 +310,7 @@ function makeTodoBox(results) {
   box.className = "todo";
 
   const title = document.createElement("h3");
-  title.textContent = "What to do now";
+  title.textContent = t("whatNow");
   box.appendChild(title);
 
   // Show at most 6, so the list stays short and clear
@@ -292,7 +319,7 @@ function makeTodoBox(results) {
     const item = makeActionItem(key, todo[key].priority === 0);
     const forWhat = document.createElement("span");
     forWhat.className = "for-what";
-    forWhat.textContent = "For: " + todo[key].forWhat.join(", ");
+    forWhat.textContent = t("forWhat", { list: todo[key].forWhat.join(", ") });
     item.appendChild(forWhat);
     list.appendChild(item);
   }
@@ -301,7 +328,7 @@ function makeTodoBox(results) {
   if (keys.length > 6) {
     const more = document.createElement("p");
     more.className = "todo-more";
-    more.textContent = "More suggestions are in each result below.";
+    more.textContent = t("moreSugg");
     box.appendChild(more);
   }
   return box;
@@ -332,13 +359,13 @@ function makeSummary(results) {
 
   if (dangerCount > 0) {
     summary.classList.add("danger");
-    summary.textContent = prefix + "🔴 " + dangerCount + " problem(s) need action now.";
+    summary.textContent = prefix + t("sumDanger", { n: dangerCount });
   } else if (cautionCount > 0) {
     summary.classList.add("caution");
-    summary.textContent = prefix + "🟠 " + cautionCount + " value(s) to watch.";
+    summary.textContent = prefix + t("sumCaution", { n: cautionCount });
   } else {
     summary.classList.add("safe");
-    summary.textContent = prefix + "🟢 All checked values look good.";
+    summary.textContent = prefix + t("sumSafe");
   }
   return summary;
 }
@@ -371,7 +398,7 @@ function saveReading() {
 
   // Don't save if there are mistakes or nothing was typed
   if (form.errors.length > 0) {
-    addMessage("Not saved: please fix the values above first.", "save-msg error-text");
+    addMessage(t("notSaved"), "save-msg error-text");
     return;
   }
   if (form.results.length === 0) {
@@ -380,7 +407,7 @@ function saveReading() {
 
   const reading = {
     id: Date.now(),                           // a unique number for this reading
-    tank: document.getElementById("tank").value.trim() || "Unnamed tank",
+    tank: document.getElementById("tank").value.trim() || t("unnamedTank"),
     time: timeInput.value || nowForInput(),   // e.g. "2026-12-11T07:30"
     values: form.values                       // e.g. { ph: 7.5, do: 5.2 }
   };
@@ -391,11 +418,11 @@ function saveReading() {
   try {
     storeReadings(readings);
   } catch (error) {
-    addMessage("Could not save: this browser blocked storage.", "save-msg error-text");
+    addMessage(t("storageBlocked"), "save-msg error-text");
     return;
   }
 
-  addMessage("✓ Saved to history.", "save-msg");
+  addMessage(t("savedOk"), "save-msg");
   clearValues();
   showHistory();
 }
@@ -435,8 +462,8 @@ function showHistory() {
 
   // --- Heading row ---
   const head = historyTable.createTHead().insertRow();
-  addHeaderCell(head, "Date / time");
-  addHeaderCell(head, "Tank");
+  addHeaderCell(head, t("colTime"));
+  addHeaderCell(head, t("colTank"));
   for (const id in PARAMETERS) {
     addHeaderCell(head, SHORT_NAMES[id]);
   }
@@ -471,7 +498,7 @@ function showHistory() {
     deleteBtn.type = "button";
     deleteBtn.className = "delete-btn";
     deleteBtn.textContent = "✕";
-    deleteBtn.title = "Delete this reading";
+    deleteBtn.title = t("deleteOne");
     deleteBtn.addEventListener("click", () => deleteReading(reading.id));
     deleteCell.appendChild(deleteBtn);
   }
@@ -485,7 +512,7 @@ function addHeaderCell(row, text) {
 
 // Deletes one reading (asks first)
 function deleteReading(id) {
-  if (!confirm("Delete this reading?")) {
+  if (!confirm(t("confirmDeleteOne"))) {
     return;
   }
   // Keep every reading EXCEPT the one with this id
@@ -496,7 +523,7 @@ function deleteReading(id) {
 
 // Deletes everything (asks first)
 function clearHistory() {
-  if (!confirm("Delete ALL saved readings? This cannot be undone.")) {
+  if (!confirm(t("confirmDeleteAll"))) {
     return;
   }
   storeReadings([]);
@@ -553,13 +580,16 @@ function roundTo(number, decimals) {
 // The CSV column headings, shared by export (here) and import (importcsv.js),
 // so the importer always understands what the exporter writes.
 // Gives back e.g. { time: "Date time", tank: "Tank", ph: "pH", do: "Dissolved oxygen (mg/L)", ... }
+// Feature 7: always the ENGLISH names (DATA_EN in lang.js), so a backup made
+// in Filipino can be imported in English and the other way round.
 const CSV_NH3_HEADING = "NH3-N calculated (mg/L)";
 
 function csvHeadings() {
   const headings = { time: "Date time", tank: "Tank" };
   for (const id in PARAMETERS) {
     const p = PARAMETERS[id];
-    headings[id] = p.unit ? p.name + " (" + p.unit + ")" : p.name;
+    const englishName = DATA_EN.params[id].name;
+    headings[id] = p.unit ? englishName + " (" + p.unit + ")" : englishName;
   }
   return headings;
 }
@@ -625,6 +655,6 @@ function nowForInput() {
 // Turns "2026-12-11T07:30" into something friendly like "11 Dec 2026, 07:30"
 function formatTime(text) {
   const d = new Date(text);
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) +
-         ", " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString(dateLocale(), { day: "numeric", month: "short", year: "numeric" }) +
+         ", " + d.toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" });
 }

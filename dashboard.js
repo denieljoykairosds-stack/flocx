@@ -36,9 +36,9 @@ function daysSince(timeText) {
 }
 
 function daysText(days) {
-  if (days === 0) return "Today";
-  if (days === 1) return "Yesterday";
-  return days + " days ago";
+  if (days === 0) return t("today");
+  if (days === 1) return t("yesterday");
+  return t("daysAgo", { n: days });
 }
 
 // Gives back a list of { short, value, unit, status } for one reading,
@@ -78,7 +78,7 @@ function updateDashboard() {
   dashTiles.innerHTML = "";
 
   if (readings.length === 0) {
-    dashSummary.textContent = "No saved readings yet. Check and save your first reading below.";
+    dashSummary.textContent = t("dashEmpty");
     return;
   }
 
@@ -105,10 +105,10 @@ function updateDashboard() {
   // 4. Summary line, e.g. "2 tanks · 🔴 1 in danger · 🟢 1 safe"
   const counts = { danger: 0, caution: 0, safe: 0, info: 0 };
   for (const tank of tanks) counts[tank.status]++;
-  const parts = [tanks.length + (tanks.length === 1 ? " tank" : " tanks")];
-  if (counts.danger)  parts.push("🔴 " + counts.danger + " in danger");
-  if (counts.caution) parts.push("🟠 " + counts.caution + " to watch");
-  if (counts.safe)    parts.push("🟢 " + counts.safe + " safe");
+  const parts = [t(tanks.length === 1 ? "dashTank1" : "dashTanks", { n: tanks.length })];
+  if (counts.danger)  parts.push("🔴 " + t("dashDanger", { n: counts.danger }));
+  if (counts.caution) parts.push("🟠 " + t("dashCaution", { n: counts.caution }));
+  if (counts.safe)    parts.push("🟢 " + t("dashSafe", { n: counts.safe }));
   dashSummary.textContent = parts.join(" · ");
 
   // 5. One tile per tank
@@ -140,15 +140,15 @@ function makeTankTile(tank) {
   // When: "Yesterday, 07:00"
   const when = document.createElement("p");
   when.className = "tile-when";
-  const time = new Date(tank.reading.time).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-  when.textContent = "Last test: " + daysText(tank.days) + ", " + time;
+  const time = new Date(tank.reading.time).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" });
+  when.textContent = t("lastTest", { when: daysText(tank.days), time: time });
   tile.appendChild(when);
 
   // Reminder if the last test is old
   if (tank.days >= STALE_DAYS) {
     const stale = document.createElement("p");
     stale.className = "tile-stale";
-    stale.textContent = "⏰ Test soon: no new reading for " + tank.days + " days";
+    stale.textContent = t("stale", { n: tank.days });
     tile.appendChild(stale);
   }
 

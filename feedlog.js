@@ -42,7 +42,7 @@ function storeFeed(entries) {
 //  as UTC midnight and could show the wrong day in some time zones.)
 function formatDay(dateText) {
   const [year, month, day] = dateText.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString(undefined,
+  return new Date(year, month - 1, day).toLocaleDateString(dateLocale(),
     { day: "numeric", month: "short", year: "numeric" });
 }
 
@@ -61,19 +61,19 @@ function latestFeedByTank() {
 
 // ---------- Save button ----------
 function saveFeed() {
-  const tank = feedTank.value.trim() || "Unnamed tank";
+  const tank = feedTank.value.trim() || t("unnamedTank");
   const date = feedDate.value;
   const kg = Number(feedKg.value);
 
   // Check the boxes
   feedKg.classList.remove("input-error");
   if (!date) {
-    showFeedMessage("Please choose a date.", true);
+    showFeedMessage(t("feedNoDate"), true);
     return;
   }
   if (feedKg.value === "" || !(kg > 0 && kg <= 10000)) {
     feedKg.classList.add("input-error");
-    showFeedMessage("Feed must be more than 0 kg.", true);
+    showFeedMessage(t("feedBadKg"), true);
     return;
   }
 
@@ -86,12 +86,12 @@ function saveFeed() {
   try {
     storeFeed(others);
   } catch (error) {
-    showFeedMessage("Could not save: this browser blocked storage.", true);
+    showFeedMessage(t("storageBlocked"), true);
     return;
   }
 
-  showFeedMessage((sameDay ? "✓ Updated: " : "✓ Saved: ") + tank + ", " +
-                  formatDay(date) + ", " + kg + " kg", false);
+  showFeedMessage(t(sameDay ? "feedUpdated" : "feedSaved",
+                    { tank: tank, date: formatDay(date), kg: kg }), false);
   feedKg.value = "";
   refreshFeed(tank);
 }
@@ -113,7 +113,7 @@ function showFeedHistory() {
   if (entries.length === 0) return;
 
   const head = feedTable.createTHead().insertRow();
-  for (const text of ["Date", "Tank", "Feed (kg)", ""]) {
+  for (const text of [t("colDate"), t("colTank"), t("colFeed"), ""]) {
     const th = document.createElement("th");
     th.textContent = text;
     head.appendChild(th);
@@ -132,14 +132,14 @@ function showFeedHistory() {
     deleteBtn.type = "button";
     deleteBtn.className = "delete-btn";
     deleteBtn.textContent = "✕";
-    deleteBtn.title = "Delete this feed entry";
+    deleteBtn.title = t("deleteFeedTitle");
     deleteBtn.addEventListener("click", () => deleteFeed(entry.id));
     row.insertCell().appendChild(deleteBtn);
   }
 }
 
 function deleteFeed(id) {
-  if (!confirm("Delete this feed entry?")) return;
+  if (!confirm(t("confirmDeleteFeed"))) return;
   storeFeed(loadFeed().filter(e => e.id !== id));
   refreshFeed();
 }

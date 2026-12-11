@@ -78,7 +78,7 @@ function importReadingsFromText(text) {
   const delimiter = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
   const rows = parseCSV(text, delimiter);
   if (rows.length < 2) {
-    summary.badFile = "The file is empty or has no readings.";
+    summary.badFile = t("impEmpty");
     return summary;
   }
 
@@ -91,7 +91,7 @@ function importReadingsFromText(text) {
     }
   });
   if (columnOf.time === undefined || columnOf.tank === undefined) {
-    summary.badFile = "This does not look like a FlocX backup (no \"Date time\" and \"Tank\" columns).";
+    summary.badFile = t("impNotFlocx");
     return summary;
   }
 
@@ -104,10 +104,10 @@ function importReadingsFromText(text) {
     const cells = rows[i];
     const rowNumber = i + 1;               // as Excel numbers it
     const time = readDateTime(cells[columnOf.time] || "");
-    const tank = (cells[columnOf.tank] || "").trim() || "Unnamed tank";
+    const tank = (cells[columnOf.tank] || "").trim() || t("unnamedTank");
 
     if (!time) {
-      summary.errors.push("row " + rowNumber + ": date not recognised (use e.g. 2026-12-10 07:00)");
+      summary.errors.push(t("impBadDate", { r: rowNumber }));
       continue;
     }
 
@@ -122,15 +122,15 @@ function importReadingsFromText(text) {
       const value = Number(cellText);
       const limits = PARAMETERS[id].limits;
       if (isNaN(value) || value < limits.min || value > limits.max) {
-        problem = "row " + rowNumber + ": " + PARAMETERS[id].name +
-                  " must be between " + limits.min + " and " + limits.max;
+        problem = t("impBadValue", { r: rowNumber, name: PARAMETERS[id].name,
+                                     min: limits.min, max: limits.max });
         break;
       }
       values[id] = value;
     }
     if (problem) { summary.errors.push(problem); continue; }
     if (Object.keys(values).length === 0) {
-      summary.errors.push("row " + rowNumber + ": no values");
+      summary.errors.push(t("impNoValues", { r: rowNumber }));
       continue;
     }
 
@@ -161,12 +161,12 @@ importFile.addEventListener("change", () => {
     try {
       summary = importReadingsFromText(reader.result);
     } catch (error) {
-      summary = { badFile: "Could not import: this browser blocked storage." };
+      summary = { badFile: t("impStorage") };
     }
     showImportMessage(summary);
     showHistory();                          // redraws history, dashboard and chart
   };
-  reader.onerror = () => showImportMessage({ badFile: "Could not read the file." });
+  reader.onerror = () => showImportMessage({ badFile: t("impReadErr") });
   reader.readAsText(file);
 
   importFile.value = "";                    // so the same file can be chosen again
@@ -184,12 +184,14 @@ function showImportMessage(summary) {
   }
 
   // e.g. "✓ Imported 12 readings. Skipped 3 duplicates and 1 row with errors."
-  let text = (summary.added > 0 ? "✓ " : "") + "Imported " + summary.added +
-             (summary.added === 1 ? " reading." : " readings.");
+  const n = summary.added;
+  const dups = summary.duplicates;
+  const errs = summary.errors.length;
+  let text = (n > 0 ? "✓ " : "") + t(n === 1 ? "impDone1" : "impDoneN", { n: n });
   const skipped = [];
-  if (summary.duplicates) skipped.push(summary.duplicates + (summary.duplicates === 1 ? " duplicate" : " duplicates"));
-  if (summary.errors.length) skipped.push(summary.errors.length + (summary.errors.length === 1 ? " row with errors" : " rows with errors"));
-  if (skipped.length) text += " Skipped " + skipped.join(" and ") + ".";
+  if (dups) skipped.push(t(dups === 1 ? "impDup1" : "impDupN", { n: dups }));
+  if (errs) skipped.push(t(errs === 1 ? "impErr1" : "impErrN", { n: errs }));
+  if (skipped.length) text += " " + t("impSkipped", { list: skipped.join(t("impAnd")) });
   main.textContent = text;
   main.className = summary.added > 0 ? "import-ok" : "";
 
@@ -203,7 +205,7 @@ function showImportMessage(summary) {
     }
     if (summary.errors.length > 3) {
       const li = document.createElement("li");
-      li.textContent = "… and " + (summary.errors.length - 3) + " more";
+      li.textContent = t("impMore", { n: summary.errors.length - 3 });
       list.appendChild(li);
     }
     importMsg.appendChild(list);

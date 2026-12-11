@@ -17,6 +17,11 @@
 </head>
 <body>
 
+  <!-- Feature 7: every text has a data-i18n="key" tag. lang.js puts in the
+       English or Filipino text for that key (the English here is the default).
+       data-i18n-html = text with bold etc., data-i18n-aria = screen-reader label,
+       data-eg = the example number shown inside an empty box ("e.g. 28"). -->
+
   <!-- ===== HEADER: yellow band with the logo and app name ===== -->
   <header class="header">
     <div class="header-inner">
@@ -31,12 +36,19 @@
       </svg>
       <div class="brand-text">
         <h1>FlocX</h1>
-        <p class="tagline">Water quality checker for biofloc systems</p>
+        <p class="tagline" data-i18n="tagline">Water quality checker for biofloc systems</p>
       </div>
-      <!-- Opens the step-by-step guide (tutorial.js) -->
-      <button type="button" id="help-btn" class="help-btn">
-        <span aria-hidden="true">?</span> How to use
-      </button>
+      <div class="header-actions">
+        <!-- Feature 7: language switch (lang.js) -->
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langGroup">
+          <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+          <button type="button" data-lang="fil" aria-pressed="false" lang="fil" title="Filipino">FIL</button>
+        </div>
+        <!-- Opens the step-by-step guide (tutorial.js) -->
+        <button type="button" id="help-btn" class="help-btn">
+          <span aria-hidden="true">?</span> <span data-i18n="help">How to use</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -44,74 +56,29 @@
        <dialog> is a built-in pop-up box. tutorial.js opens and closes it. -->
   <dialog id="guide" class="guide" aria-labelledby="guide-title">
     <div class="guide-head">
-      <h2 id="guide-title">How to use FlocX</h2>
-      <button type="button" id="guide-close" class="icon-btn" aria-label="Close guide">✕</button>
+      <h2 id="guide-title" data-i18n="guideTitle">How to use FlocX</h2>
+      <button type="button" id="guide-close" class="icon-btn" aria-label="Close guide" data-i18n-aria="guideClose">✕</button>
     </div>
 
+    <!-- The full texts of the steps are in lang.js (keys g1h, g1p ... g9p) -->
     <ol class="guide-steps">
-      <li>
-        <h3>Test your water</h3>
-        <p>Use your test kits or meters. Test at about the same time each day.
-           Dissolved oxygen is lowest at dawn, so test it early in the morning.</p>
-      </li>
-      <li>
-        <h3>Enter your values</h3>
-        <p>Type the tank name, then the numbers you measured. Leave a box empty if you
-           did not test it. Fill in <strong>TAN, pH and temperature</strong> to also get
-           the toxic ammonia (NH₃) calculated.</p>
-      </li>
-      <li>
-        <h3>Read the results</h3>
-        <p>Press <strong>Check water</strong>.
-           <span class="chip chip-safe">Green = safe</span>
-           <span class="chip chip-caution">Orange = caution</span>
-           <span class="chip chip-danger">Red = danger</span>
-           The biggest problems are shown first. Start with the
-           <strong>What to do now</strong> list: actions marked
-           <span class="urgent-tag">URGENT</span> come first.</p>
-      </li>
-      <li>
-        <h3>Save the reading</h3>
-        <p>Press <strong>Save reading</strong> to keep it. Readings are saved only on
-           this phone or computer, in this browser.</p>
-      </li>
-      <li>
-        <h3>Record feed and work out molasses</h3>
-        <p>In the <strong>Feed log</strong>, save how many kg of feed each tank got today.
-           The <strong>Molasses calculator</strong> then fills in the latest feed for you
-           (or type your own); add the feed's protein %. Keep the C:N ratio at 15 unless your adviser says otherwise.
-           FlocX shows how much molasses to add per day, and how it worked it out.</p>
-      </li>
-      <li>
-        <h3>Check the dashboard, history and trends</h3>
-        <p>The <strong>Dashboard</strong> at the top shows each tank's latest status and
-           how many days ago it was tested.
-           <strong>History</strong> lists all saved readings (tap ✕ to delete one).
-           In <strong>Trends</strong>, pick a parameter and a tank to see a chart.
-           The green band is the safe range.</p>
-      </li>
-      <li>
-        <h3>Back up and restore with CSV</h3>
-        <p>Press <strong>Export to CSV</strong> to download your readings as a file you
-           can open in Excel. Do this often: clearing the browser's data also
-           erases your history. To get them back (or move them to a new phone),
-           press <strong>Import CSV backup</strong> and choose that file. Readings you
-           already have are skipped, so nothing is doubled.</p>
-      </li>
-      <li>
-        <h3>Install on your phone</h3>
-        <p><strong>Android (Chrome):</strong> menu ⋮ → <em>Install app</em>.<br>
-           <strong>iPhone (Safari):</strong> Share button → <em>Add to Home Screen</em>.<br>
-           Open it once with internet. After that it works without signal.</p>
-      </li>
+      <li><h3 data-i18n="g1h">Test your water</h3><p data-i18n-html="g1p"></p></li>
+      <li><h3 data-i18n="g2h">Enter your values</h3><p data-i18n-html="g2p"></p></li>
+      <li><h3 data-i18n="g3h">Read the results</h3><p data-i18n-html="g3p"></p></li>
+      <li><h3 data-i18n="g4h">Save the reading</h3><p data-i18n-html="g4p"></p></li>
+      <li><h3 data-i18n="g5h">Record feed and work out molasses</h3><p data-i18n-html="g5p"></p></li>
+      <li><h3 data-i18n="g6h">Check the dashboard, history and trends</h3><p data-i18n-html="g6p"></p></li>
+      <li><h3 data-i18n="g7h">Back up and restore with CSV</h3><p data-i18n-html="g7p"></p></li>
+      <li><h3 data-i18n="g8h">Install on your phone</h3><p data-i18n-html="g8p"></p></li>
+      <li><h3 data-i18n="g9h">Change the language</h3><p data-i18n-html="g9p"></p></li>
     </ol>
 
     <div class="guide-foot">
       <label class="check">
         <input type="checkbox" id="guide-hide">
-        Don't show again
+        <span data-i18n="guideHide">Don't show again</span>
       </label>
-      <button type="button" id="guide-ok">Got it</button>
+      <button type="button" id="guide-ok" data-i18n="guideOk">Got it</button>
     </div>
   </dialog>
 
@@ -119,23 +86,23 @@
 
     <!-- ===== DASHBOARD: latest status of every tank. dashboard.js fills it. ===== -->
     <section class="card dashboard">
-      <h2 class="section-title">Dashboard</h2>
+      <h2 class="section-title" data-i18n="dashTitle">Dashboard</h2>
       <p id="dash-summary" class="muted small">No saved readings yet. Check and save your first reading below.</p>
       <div id="dash-tiles" class="dash-tiles"></div>
     </section>
 
     <!-- ===== INTRO CARD ===== -->
     <section class="card intro">
-      <p>
+      <p data-i18n-html="introText">
         Test your tank water with your kits or meters, then type the results below.
         FlocX will tell you if each value is <strong>safe</strong>, needs
         <strong>caution</strong>, or is in <strong>danger</strong>.
       </p>
       <!-- Small colour key, so users learn the three colours -->
       <ul class="legend-key" aria-hidden="true">
-        <li><span class="dot dot-safe"></span>Safe</li>
-        <li><span class="dot dot-caution"></span>Caution</li>
-        <li><span class="dot dot-danger"></span>Danger</li>
+        <li><span class="dot dot-safe"></span><span data-i18n="keySafe">Safe</span></li>
+        <li><span class="dot dot-caution"></span><span data-i18n="keyCaution">Caution</span></li>
+        <li><span class="dot dot-danger"></span><span data-i18n="keyDanger">Danger</span></li>
       </ul>
     </section>
 
@@ -145,16 +112,16 @@
 
       <!-- Group 1: tank info -->
       <fieldset>
-        <legend>Tank</legend>
+        <legend data-i18n="legTank">Tank</legend>
         <div class="fields">
           <div class="field">
-            <label for="tank">Tank / pond name</label>
+            <label for="tank" data-i18n="fTank">Tank / pond name</label>
             <!-- list="tank-list" suggests tank names already used (feedlog.js fills the list) -->
-            <input type="text" id="tank" list="tank-list" placeholder="e.g. Tank 1">
+            <input type="text" id="tank" list="tank-list" data-eg="Tank 1" placeholder="e.g. Tank 1">
           </div>
           <div class="field">
             <!-- datetime-local shows a date + time picker. app.js fills in "now" automatically. -->
-            <label for="time">Date and time of test</label>
+            <label for="time" data-i18n="fTime">Date and time of test</label>
             <input type="datetime-local" id="time">
           </div>
         </div>
@@ -162,95 +129,95 @@
 
       <!-- Group 2: the basic water parameters -->
       <fieldset>
-        <legend>Basic water quality</legend>
+        <legend data-i18n="legBasic">Basic water quality</legend>
         <div class="fields">
           <div class="field">
-            <label for="temp">Temperature <span class="unit">°C</span></label>
-            <input type="number" id="temp" step="0.1" inputmode="decimal" placeholder="e.g. 28">
+            <label for="temp"><span data-i18n="fTemp">Temperature</span> <span class="unit">°C</span></label>
+            <input type="number" id="temp" step="0.1" inputmode="decimal" data-eg="28" placeholder="e.g. 28">
           </div>
           <div class="field">
-            <label for="ph">pH</label>
-            <input type="number" id="ph" step="0.01" inputmode="decimal" placeholder="e.g. 7.5">
+            <label for="ph" data-i18n="fPh">pH</label>
+            <input type="number" id="ph" step="0.01" inputmode="decimal" data-eg="7.5" placeholder="e.g. 7.5">
           </div>
           <div class="field">
-            <label for="do">Dissolved oxygen (DO) <span class="unit">mg/L</span></label>
-            <input type="number" id="do" step="0.1" inputmode="decimal" placeholder="e.g. 5.5">
+            <label for="do"><span data-i18n="fDo">Dissolved oxygen (DO)</span> <span class="unit">mg/L</span></label>
+            <input type="number" id="do" step="0.1" inputmode="decimal" data-eg="5.5" placeholder="e.g. 5.5">
           </div>
           <div class="field">
-            <label for="salinity">Salinity <span class="unit">ppt</span></label>
-            <input type="number" id="salinity" step="0.1" inputmode="decimal" placeholder="e.g. 15">
+            <label for="salinity"><span data-i18n="fSal">Salinity</span> <span class="unit">ppt</span></label>
+            <input type="number" id="salinity" step="0.1" inputmode="decimal" data-eg="15" placeholder="e.g. 15">
           </div>
         </div>
       </fieldset>
 
       <!-- Group 3: nitrogen compounds (fish waste) -->
       <fieldset>
-        <legend>Nitrogen</legend>
+        <legend data-i18n="legN">Nitrogen</legend>
         <div class="fields">
           <div class="field">
-            <label for="tan">Total ammonia nitrogen (TAN) <span class="unit">mg/L</span></label>
-            <input type="number" id="tan" step="0.01" inputmode="decimal" placeholder="e.g. 0.5">
+            <label for="tan"><span data-i18n="fTan">Total ammonia nitrogen (TAN)</span> <span class="unit">mg/L</span></label>
+            <input type="number" id="tan" step="0.01" inputmode="decimal" data-eg="0.5" placeholder="e.g. 0.5">
           </div>
           <div class="field">
-            <label for="nitrite">Nitrite (NO₂⁻-N) <span class="unit">mg/L</span></label>
-            <input type="number" id="nitrite" step="0.01" inputmode="decimal" placeholder="e.g. 0.2">
+            <label for="nitrite"><span data-i18n="fNitrite">Nitrite (NO₂⁻-N)</span> <span class="unit">mg/L</span></label>
+            <input type="number" id="nitrite" step="0.01" inputmode="decimal" data-eg="0.2" placeholder="e.g. 0.2">
           </div>
           <div class="field">
-            <label for="nitrate">Nitrate (NO₃⁻-N) <span class="unit">mg/L</span></label>
-            <input type="number" id="nitrate" step="0.1" inputmode="decimal" placeholder="e.g. 50">
+            <label for="nitrate"><span data-i18n="fNitrate">Nitrate (NO₃⁻-N)</span> <span class="unit">mg/L</span></label>
+            <input type="number" id="nitrate" step="0.1" inputmode="decimal" data-eg="50" placeholder="e.g. 50">
           </div>
         </div>
       </fieldset>
 
       <!-- Group 4: parameters special to biofloc -->
       <fieldset>
-        <legend>Biofloc</legend>
+        <legend data-i18n="legFloc">Biofloc</legend>
         <div class="fields">
           <div class="field">
-            <label for="alkalinity">Alkalinity <span class="unit">mg/L as CaCO₃</span></label>
-            <input type="number" id="alkalinity" step="1" inputmode="decimal" placeholder="e.g. 150">
+            <label for="alkalinity"><span data-i18n="fAlk">Alkalinity</span> <span class="unit">mg/L as CaCO₃</span></label>
+            <input type="number" id="alkalinity" step="1" inputmode="decimal" data-eg="150" placeholder="e.g. 150">
           </div>
           <div class="field">
-            <label for="floc">Floc volume (Imhoff cone) <span class="unit">mL/L</span></label>
-            <input type="number" id="floc" step="0.1" inputmode="decimal" placeholder="e.g. 10">
+            <label for="floc"><span data-i18n="fFloc">Floc volume (Imhoff cone)</span> <span class="unit">mL/L</span></label>
+            <input type="number" id="floc" step="0.1" inputmode="decimal" data-eg="10" placeholder="e.g. 10">
           </div>
         </div>
       </fieldset>
 
       <!-- The buttons. app.js listens for clicks on them using their ids. -->
       <div class="button-row">
-        <button type="button" id="check-btn">Check water</button>
-        <button type="button" id="save-btn" class="secondary">Save reading</button>
+        <button type="button" id="check-btn" data-i18n="checkBtn">Check water</button>
+        <button type="button" id="save-btn" class="secondary" data-i18n="saveBtn">Save reading</button>
       </div>
     </form>
 
     <!-- ===== RESULTS: app.js fills this box after you press Check water ===== -->
     <section id="results" class="card results">
-      <h2>Results</h2>
-      <p class="muted">Your results will appear here.</p>
+      <h2 data-i18n="resultsTitle">Results</h2>
+      <p class="muted" data-i18n="resultsEmpty">Your results will appear here.</p>
     </section>
 
     <!-- ===== FEED LOG: feedlog.js saves one feed amount per tank per day ===== -->
     <section class="card">
-      <h2 class="section-title">Feed log</h2>
-      <p class="muted small">Record how much feed each tank got today. The molasses calculator uses it.</p>
+      <h2 class="section-title" data-i18n="feedTitle">Feed log</h2>
+      <p class="muted small" data-i18n="feedSub">Record how much feed each tank got today. The molasses calculator uses it.</p>
 
       <div class="fields calc-fields">
         <div class="field">
-          <label for="feed-tank">Tank / pond name</label>
-          <input type="text" id="feed-tank" list="tank-list" placeholder="e.g. Tank 1">
+          <label for="feed-tank" data-i18n="fTank">Tank / pond name</label>
+          <input type="text" id="feed-tank" list="tank-list" data-eg="Tank 1" placeholder="e.g. Tank 1">
         </div>
         <div class="field">
-          <label for="feed-date">Date</label>
+          <label for="feed-date" data-i18n="feedDate">Date</label>
           <input type="date" id="feed-date">
         </div>
         <div class="field">
-          <label for="feed-kg">Feed given <span class="unit">kg</span></label>
-          <input type="number" id="feed-kg" step="0.1" inputmode="decimal" placeholder="e.g. 12">
+          <label for="feed-kg"><span data-i18n="feedKg">Feed given</span> <span class="unit">kg</span></label>
+          <input type="number" id="feed-kg" step="0.1" inputmode="decimal" data-eg="12" placeholder="e.g. 12">
         </div>
       </div>
       <div class="button-row feed-actions">
-        <button type="button" id="feed-save-btn">Save feed</button>
+        <button type="button" id="feed-save-btn" data-i18n="feedSave">Save feed</button>
       </div>
       <p id="feed-msg" class="feed-msg" aria-live="polite"></p>
     </section>
@@ -260,26 +227,26 @@
 
     <!-- ===== MOLASSES CALCULATOR: calculator.js does the maths as you type ===== -->
     <section class="card calc">
-      <h2 class="section-title">Molasses calculator (C:N ratio)</h2>
-      <p class="muted small">How much molasses to add each day so the floc bacteria have enough carbon.</p>
+      <h2 class="section-title" data-i18n="calcTitle">Molasses calculator (C:N ratio)</h2>
+      <p class="muted small" data-i18n="calcSub">How much molasses to add each day so the floc bacteria have enough carbon.</p>
 
       <!-- Feature 5: fill "Daily feed" from the feed log (hidden until there is feed saved) -->
       <div id="cn-source-row" class="field cn-source" hidden>
-        <label for="cn-source">Use feed from</label>
+        <label for="cn-source" data-i18n="cnSource">Use feed from</label>
         <select id="cn-source"></select>
       </div>
 
       <div class="fields calc-fields">
         <div class="field">
-          <label for="cn-feed">Daily feed <span class="unit">kg</span></label>
-          <input type="number" id="cn-feed" step="0.1" inputmode="decimal" placeholder="e.g. 10">
+          <label for="cn-feed"><span data-i18n="cnFeed">Daily feed</span> <span class="unit">kg</span></label>
+          <input type="number" id="cn-feed" step="0.1" inputmode="decimal" data-eg="10" placeholder="e.g. 10">
         </div>
         <div class="field">
-          <label for="cn-protein">Feed protein <span class="unit">%</span></label>
-          <input type="number" id="cn-protein" step="1" inputmode="decimal" placeholder="e.g. 35">
+          <label for="cn-protein"><span data-i18n="cnProtein">Feed protein</span> <span class="unit">%</span></label>
+          <input type="number" id="cn-protein" step="1" inputmode="decimal" data-eg="35" placeholder="e.g. 35">
         </div>
         <div class="field">
-          <label for="cn-target">Target C:N ratio</label>
+          <label for="cn-target" data-i18n="cnTarget">Target C:N ratio</label>
           <input type="number" id="cn-target" step="1" inputmode="decimal" value="15">
         </div>
       </div>
@@ -289,7 +256,7 @@
         <p class="muted">Type the daily feed and protein % to see the result.</p>
       </div>
 
-      <p class="calc-notes">
+      <p class="calc-notes" data-i18n="calcNotes">
         Assumptions: feed is about 50% carbon, molasses about 40% carbon,
         1 litre of molasses ≈ 1.4 kg. Real molasses varies.
       </p>
@@ -297,44 +264,44 @@
 
     <!-- ===== HISTORY: saved readings. app.js builds the table. ===== -->
     <section class="card">
-      <h2 class="section-title">History</h2>
-      <p class="muted small">Saved on this device only (in this browser).</p>
+      <h2 class="section-title" data-i18n="historyTitle">History</h2>
+      <p class="muted small" data-i18n="historySub">Saved on this device only (in this browser).</p>
       <!-- This wrapper lets the wide table scroll sideways on phones -->
       <div class="table-wrap">
         <table id="history-table"></table>
       </div>
-      <p id="history-empty" class="muted">No saved readings yet.</p>
+      <p id="history-empty" class="muted" data-i18n="historyEmpty">No saved readings yet.</p>
       <div id="history-buttons" class="button-row history-buttons">
-        <button type="button" id="export-btn" class="secondary">Export to CSV (Excel)</button>
-        <button type="button" id="clear-btn" class="danger-btn">Delete all history</button>
+        <button type="button" id="export-btn" class="secondary" data-i18n="exportBtn">Export to CSV (Excel)</button>
+        <button type="button" id="clear-btn" class="danger-btn" data-i18n="clearBtn">Delete all history</button>
       </div>
 
       <!-- Feature 6: restore a backup. Always visible (also when history is empty).
            The real file picker is hidden; the nice button "clicks" it (importcsv.js). -->
       <div class="import-row">
-        <button type="button" id="import-btn" class="secondary">Import CSV backup</button>
+        <button type="button" id="import-btn" class="secondary" data-i18n="importBtn">Import CSV backup</button>
         <input type="file" id="import-file" accept=".csv,text/csv" hidden>
-        <p class="muted small import-hint">Restores readings from a file made with Export to CSV. Readings you already have are skipped.</p>
+        <p class="muted small import-hint" data-i18n="importHint">Restores readings from a file made with Export to CSV. Readings you already have are skipped.</p>
         <div id="import-msg" class="import-msg" aria-live="polite"></div>
       </div>
 
       <!-- Feature 5: feed history (feedlog.js builds this table) -->
-      <h3 class="sub-title">Feed log</h3>
+      <h3 class="sub-title" data-i18n="feedSubTitle">Feed log</h3>
       <div class="table-wrap">
         <table id="feed-table"></table>
       </div>
-      <p id="feed-empty" class="muted">No feed recorded yet.</p>
+      <p id="feed-empty" class="muted" data-i18n="feedEmpty">No feed recorded yet.</p>
     </section>
 
     <!-- ===== TRENDS: chart.js draws the chart on the <canvas> ===== -->
     <section class="card">
-      <h2 class="section-title">Trends</h2>
-      <p class="muted small">Green band = safe range. Dots are coloured by status.</p>
+      <h2 class="section-title" data-i18n="trendsTitle">Trends</h2>
+      <p class="muted small" data-i18n="trendsSub">Green band = safe range. Dots are coloured by status.</p>
       <div class="chart-controls">
-        <label for="chart-param">Parameter
+        <label for="chart-param"><span data-i18n="chartParam">Parameter</span>
           <select id="chart-param"></select>
         </label>
-        <label for="chart-tank">Tank
+        <label for="chart-tank"><span data-i18n="chartTank">Tank</span>
           <select id="chart-tank"></select>
         </label>
       </div>
@@ -347,15 +314,17 @@
   </main>
 
   <footer class="footer">
-    <p><strong>FlocX</strong> · Made for fishers and researchers</p>
-    <p>Guide values are general for biofloc systems. Always follow advice for your species.</p>
+    <p data-i18n-html="footer1"><strong>FlocX</strong> · Made for fishers and researchers</p>
+    <p data-i18n="footer2">Guide values are general for biofloc systems. Always follow advice for your species.</p>
     <p id="offline-status"></p>  <!-- app.js writes "Ready to use offline" here -->
   </footer>
 
   <!-- JavaScript files. Order matters:
-       data.js first (ranges), then chart.js and dashboard.js (define updateChart / updateDashboard),
-       then app.js (starts everything), then tutorial.js (the guide). -->
+       data.js first (ranges), then lang.js (picks the language before anything is drawn),
+       then chart.js and dashboard.js (define updateChart / updateDashboard),
+       then app.js (starts everything), then the features. -->
   <script src="data.js"></script>
+  <script src="lang.js"></script>
   <script src="chart.js"></script>
   <script src="dashboard.js"></script>
   <script src="app.js"></script>

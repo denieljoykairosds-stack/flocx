@@ -74,15 +74,15 @@ function updateCalculator() {
 
   // Not enough typed yet
   if (cnFeed.value === "" || cnProtein.value === "" || cnTarget.value === "") {
-    addLine("Type the daily feed and protein % to see the result.", "muted");
+    addLine(t("calcStart"), "muted");
     return;
   }
 
   // Check for typing mistakes
   const problems = [];
-  if (!(feed > 0 && feed <= 10000)) problems.push("Daily feed must be more than 0 kg.");
-  if (!(protein >= 5 && protein <= 70)) problems.push("Feed protein must be between 5 and 70%.");
-  if (!(target >= 5 && target <= 40)) problems.push("Target C:N should be between 5 and 40 (15 is common).");
+  if (!(feed > 0 && feed <= 10000)) problems.push(t("calcErrFeed"));
+  if (!(protein >= 5 && protein <= 70)) problems.push(t("calcErrProtein"));
+  if (!(target >= 5 && target <= 40)) problems.push(t("calcErrTarget"));
   if (problems.length > 0) {
     for (const problem of problems) addLine(problem, "error-text");
     return;
@@ -95,15 +95,14 @@ function updateCalculator() {
   const answer = document.createElement("div");
   answer.className = "calc-answer";
   if (r.extraCarbon <= 0) {
-    answer.textContent = "No molasses needed: the feed already reaches C:N " + target + ".";
+    answer.textContent = t("calcNone", { cn: target });
   } else {
     const big = document.createElement("strong");
     big.textContent = nice(r.molassesKg) + " kg";
-    answer.append("Add ", big, " of molasses per day");
+    answer.append(t("calcAddBefore"), big, t("calcAddAfter"));
     const sub = document.createElement("span");
     sub.className = "calc-sub";
-    sub.textContent = "about " + nice(r.molassesLitres) + " litres · " +
-                      nice(r.molassesKg / feed) + " kg per kg of feed";
+    sub.textContent = t("calcAddSub", { l: nice(r.molassesLitres), r: nice(r.molassesKg / feed) });
     answer.appendChild(sub);
   }
   cnOutput.appendChild(answer);
@@ -112,25 +111,23 @@ function updateCalculator() {
   const steps = document.createElement("ol");
   steps.className = "calc-steps";
   const lines = [
-    "Nitrogen in feed = " + nice(feed) + " kg × " + nice(protein) + "% × 16% = " + nice(r.nitrogen) + " kg",
-    "Carbon needed = " + nice(r.nitrogen) + " kg × " + nice(target) + " = " + nice(r.carbonNeeded) + " kg",
-    "Carbon already in feed = " + nice(feed) + " kg × 50% = " + nice(r.carbonInFeed) + " kg",
-    "Extra carbon = " + nice(r.carbonNeeded) + " − " + nice(r.carbonInFeed) + " = " + nice(r.extraCarbon) + " kg",
-    "Molasses = " + nice(Math.max(r.extraCarbon, 0)) + " kg ÷ 40% = " + nice(r.molassesKg) + " kg"
+    t("step1", { feed: nice(feed), protein: nice(protein), n: nice(r.nitrogen) }),
+    t("step2", { n: nice(r.nitrogen), cn: nice(target), c: nice(r.carbonNeeded) }),
+    t("step3", { feed: nice(feed), fc: nice(r.carbonInFeed) }),
+    t("step4", { c: nice(r.carbonNeeded), fc: nice(r.carbonInFeed), x: nice(r.extraCarbon) }),
+    t("step5", { x: nice(Math.max(r.extraCarbon, 0)), m: nice(r.molassesKg) })
   ];
   for (const line of lines) {
     const li = document.createElement("li");
     li.textContent = line;
     steps.appendChild(li);
   }
-  addLine("How it is calculated:", "calc-steps-title");
+  addLine(t("calcHow"), "calc-steps-title");
   cnOutput.appendChild(steps);
 
   // 3. A practical tip
   if (r.extraCarbon > 0) {
-    addLine("Tip: mix the molasses with some tank water and spread it over the tank. " +
-            "Split it into 2–3 doses a day, and keep aeration strong (bacteria use oxygen).",
-            "calc-tip");
+    addLine(t("calcTip"), "calc-tip");
   }
 }
 
@@ -177,7 +174,7 @@ function fillFeedSource(preferTank) {
   const firstTime = cnSource.options.length === 0;
 
   cnSource.innerHTML = "";
-  cnSource.add(new Option("Type my own", ""));
+  cnSource.add(new Option(t("typeOwn"), ""));
   for (const tank of tanks) {
     const entry = latest[tank];
     cnSource.add(new Option(tank + ": " + entry.kg + " kg (" + formatDay(entry.date) + ")", tank));

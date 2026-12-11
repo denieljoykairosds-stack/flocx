@@ -110,7 +110,7 @@ button.help-btn:hover {
 }
 
 /* The "?" inside a small dark circle */
-.help-btn span {
+.help-btn span[aria-hidden] {
   display: inline-grid;
   place-items: center;
   width: 22px;
@@ -120,6 +120,47 @@ button.help-btn:hover {
   color: var(--yellow);
   font-size: 0.8rem;
   font-weight: 800;
+}
+
+/* ===== Language switch EN | FIL (Feature 7) ===== */
+/* The switch sits above the "How to use" button, on the right of the header */
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Two joined buttons in a dark-outlined pill */
+.lang-switch {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: white;
+}
+
+.lang-switch button {
+  width: auto;
+  min-height: 34px;
+  padding: 4px 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.lang-switch button:hover {
+  background: var(--yellow-soft);
+}
+
+/* The chosen language: dark with yellow text (never white on yellow) */
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--yellow);
 }
 
 /* ===== How-to-use guide (pop-up) ===== */
