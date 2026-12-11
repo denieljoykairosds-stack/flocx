@@ -91,10 +91,12 @@
            The green band is the safe range.</p>
       </li>
       <li>
-        <h3>Back up with CSV</h3>
+        <h3>Back up and restore with CSV</h3>
         <p>Press <strong>Export to CSV</strong> to download your readings as a file you
            can open in Excel. Do this often: clearing the browser's data also
-           erases your history.</p>
+           erases your history. To get them back (or move them to a new phone),
+           press <strong>Import CSV backup</strong> and choose that file. Readings you
+           already have are skipped, so nothing is doubled.</p>
       </li>
       <li>
         <h3>Install on your phone</h3>
@@ -307,6 +309,15 @@
         <button type="button" id="clear-btn" class="danger-btn">Delete all history</button>
       </div>
 
+      <!-- Feature 6: restore a backup. Always visible (also when history is empty).
+           The real file picker is hidden; the nice button "clicks" it (importcsv.js). -->
+      <div class="import-row">
+        <button type="button" id="import-btn" class="secondary">Import CSV backup</button>
+        <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+        <p class="muted small import-hint">Restores readings from a file made with Export to CSV. Readings you already have are skipped.</p>
+        <div id="import-msg" class="import-msg" aria-live="polite"></div>
+      </div>
+
       <!-- Feature 5: feed history (feedlog.js builds this table) -->
       <h3 class="sub-title">Feed log</h3>
       <div class="table-wrap">
@@ -348,6 +359,7 @@
   <script src="chart.js"></script>
   <script src="dashboard.js"></script>
   <script src="app.js"></script>
+  <script src="importcsv.js"></script>
   <script src="feedlog.js"></script>
   <script src="calculator.js"></script>
   <script src="tutorial.js"></script>

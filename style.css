@@ -732,6 +732,31 @@ li.is-urgent {
   display: none;
 }
 
+/* ===== CSV import (Feature 6) ===== */
+.import-row {
+  margin-top: 16px;
+}
+
+.import-row .import-hint {
+  margin: 8px 0 0;
+}
+
+.import-msg p {
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+
+.import-msg .import-ok {
+  color: var(--safe);
+}
+
+.import-msg ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 0.88rem;
+  color: var(--danger-ink);
+}
+
 /* "Feed log" heading inside the History card */
 .sub-title {
   margin: 28px 0 10px;

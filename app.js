@@ -550,18 +550,28 @@ function roundTo(number, decimals) {
    Excel, Google Sheets, R and SPSS can all open.
    ============================================================ */
 
+// The CSV column headings, shared by export (here) and import (importcsv.js),
+// so the importer always understands what the exporter writes.
+// Gives back e.g. { time: "Date time", tank: "Tank", ph: "pH", do: "Dissolved oxygen (mg/L)", ... }
+const CSV_NH3_HEADING = "NH3-N calculated (mg/L)";
+
+function csvHeadings() {
+  const headings = { time: "Date time", tank: "Tank" };
+  for (const id in PARAMETERS) {
+    const p = PARAMETERS[id];
+    headings[id] = p.unit ? p.name + " (" + p.unit + ")" : p.name;
+  }
+  return headings;
+}
+
 function exportCSV() {
   const readings = loadReadings();
   // Oldest first: the usual order for data analysis
   readings.sort((a, b) => a.time.localeCompare(b.time));
 
   // Heading row
-  const header = ["Date time", "Tank"];
-  for (const id in PARAMETERS) {
-    const p = PARAMETERS[id];
-    header.push(p.unit ? p.name + " (" + p.unit + ")" : p.name);
-  }
-  header.push("NH3-N calculated (mg/L)");
+  const header = Object.values(csvHeadings());
+  header.push(CSV_NH3_HEADING);
 
   const lines = [header.map(csvCell).join(",")];
 
