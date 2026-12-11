@@ -85,6 +85,233 @@ h1, h2 {
   color: var(--ink-soft);
 }
 
+.brand-text {
+  flex: 1;               /* takes the free space, pushing the help button right */
+}
+
+/* "How to use" button: white pill with dark text, sits on the yellow header */
+button.help-btn {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button.help-btn:hover {
+  background: var(--yellow-soft);
+  border-color: var(--ink);
+}
+
+/* The "?" inside a small dark circle */
+.help-btn span[aria-hidden] {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* ===== Language switch EN | FIL (Feature 7) ===== */
+/* The switch sits above the "How to use" button, on the right of the header */
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Two joined buttons in a dark-outlined pill */
+.lang-switch {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  background: white;
+}
+
+.lang-switch button {
+  width: auto;
+  min-height: 34px;
+  padding: 4px 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.lang-switch button:hover {
+  background: var(--yellow-soft);
+}
+
+/* The chosen language: dark with yellow text (never white on yellow) */
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+/* ===== How-to-use guide (pop-up) ===== */
+.guide {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(40, 30, 5, 0.3);
+  overflow: hidden;
+}
+
+/* When open, stack head / steps / foot so only the steps scroll */
+.guide[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The dark see-through layer behind the pop-up */
+.guide::backdrop {
+  background: rgba(31, 26, 16, 0.55);
+}
+
+.guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--yellow);
+  padding: 18px 20px;
+}
+
+.guide-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* Round ✕ close button */
+button.icon-btn {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 50%;
+  flex: none;
+}
+
+button.icon-btn:hover {
+  background: white;
+}
+
+/* Numbered steps: the number sits in a yellow circle */
+.guide-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 8px 20px;
+  overflow-y: auto;      /* only this part scrolls on small screens */
+}
+
+.guide-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 14px 0 14px 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-steps li:last-child {
+  border-bottom: none;
+}
+
+.guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.guide-steps h3 {
+  margin: 4px 0 4px;
+  font-size: 1.02rem;
+}
+
+.guide-steps p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+/* Small coloured labels inside the guide text */
+.chip {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 2px 2px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.chip-safe    { background: var(--safe-bg);    color: var(--safe-ink); }
+.chip-caution { background: var(--caution-bg); color: var(--caution-ink); }
+.chip-danger  { background: var(--danger-bg);  color: var(--danger-ink); }
+
+.guide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--yellow-tint);
+}
+
+.guide-foot button {
+  width: auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* Checkbox + its text on one line */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ink);
+}
+
 /* ===== Main layout ===== */
 .container {
   max-width: 680px;      /* stays narrow and readable on big screens */
@@ -101,6 +328,99 @@ h1, h2 {
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
 }
+
+/* ===== Dashboard (Feature 3) ===== */
+.dashboard .small {
+  margin-bottom: 12px;
+}
+
+/* Tiles sit side by side when there is room, one per row on phones */
+.dash-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dash-tiles:empty {
+  display: none;
+}
+
+.tank-tile {
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--border);   /* coloured by status below */
+  border-radius: var(--radius-sm);
+  padding: 12px 14px 14px;
+  background: white;
+}
+
+.tile-safe    { border-top-color: var(--safe); }
+.tile-caution { border-top-color: var(--caution); }
+.tile-danger  { border-top-color: var(--danger); }
+.tile-info    { border-top-color: var(--info); }
+
+.tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tile-top h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;   /* long tank names wrap instead of overflowing */
+}
+
+.status-pill {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-safe    { background: var(--safe-bg);    color: var(--safe-ink); }
+.pill-caution { background: var(--caution-bg); color: var(--caution-ink); }
+.pill-danger  { background: var(--danger-bg);  color: var(--danger-ink); }
+.pill-info    { background: var(--info-bg);    color: var(--info-ink); }
+
+.tile-when {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.tile-stale {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--caution-bg);
+  color: var(--caution-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Small value labels like "DO 3.6 mg/L" */
+.vchip {
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.vchip-safe    { background: var(--safe-bg);    color: var(--safe-ink); }
+.vchip-caution { background: var(--caution-bg); color: var(--caution-ink); }
+.vchip-danger  { background: var(--danger-bg);  color: var(--danger-ink); font-weight: 800; }
+.vchip-info    { background: var(--info-bg);    color: var(--info-ink); }
 
 /* The intro card is light yellow, so it stands out a little */
 .intro {
@@ -328,6 +648,224 @@ button.secondary:hover {
   margin: 6px 0 0;
   font-size: 0.93rem;
   color: var(--ink-soft);
+}
+
+/* ===== Suggestions (Feature 2) ===== */
+
+/* "What to do:" list inside each result box */
+.actions {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(31, 26, 16, 0.15);
+}
+
+.actions-title {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.actions ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.actions li {
+  margin: 4px 0;
+}
+
+/* Urgent actions: bold text, plus a red "URGENT" label */
+li.is-urgent {
+  font-weight: 700;
+}
+
+.urgent-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--danger);
+  color: white;              /* white on red (never white on yellow) */
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  vertical-align: 1px;
+}
+
+/* The "What to do now" box at the top of the results */
+.todo {
+  background: var(--yellow-tint);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px 10px;
+  margin-bottom: 18px;
+}
+
+.todo h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.todo ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.todo li {
+  margin: 0 0 10px;
+  padding-left: 2px;
+}
+
+.todo li::marker {
+  font-weight: 800;
+}
+
+/* "For: DO, TAN" under each action */
+.for-what {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.todo-more {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ===== Molasses calculator (Feature 4) ===== */
+
+/* Three boxes in a row when there is room, otherwise they wrap */
+.fields.calc-fields {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.calc-output {
+  margin-top: 18px;
+}
+
+/* ===== Feed log (Feature 5) ===== */
+.feed-actions {
+  margin-top: 16px;
+}
+
+.feed-msg {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--safe);
+}
+
+.feed-msg:empty {
+  display: none;
+}
+
+/* "Use feed from" dropdown above the calculator boxes */
+.cn-source {
+  margin-bottom: 4px;
+}
+
+.cn-source[hidden] {
+  display: none;
+}
+
+/* ===== CSV import (Feature 6) ===== */
+.import-row {
+  margin-top: 16px;
+}
+
+.import-row .import-hint {
+  margin: 8px 0 0;
+}
+
+.import-msg p {
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+
+.import-msg .import-ok {
+  color: var(--safe);
+}
+
+.import-msg ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 0.88rem;
+  color: var(--danger-ink);
+}
+
+/* "Feed log" heading inside the History card */
+.sub-title {
+  margin: 28px 0 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.calc-output > p {
+  margin: 0;
+}
+
+/* The big answer in a yellow box (dark text on yellow) */
+.calc-answer {
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.calc-answer strong {
+  font-size: 1.9rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.calc-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.calc-output > .calc-steps-title {
+  margin: 16px 0 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.calc-steps {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-steps li {
+  margin: 3px 0;
+}
+
+.calc-output > .calc-tip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--yellow-soft);
+  font-size: 0.9rem;
+}
+
+.calc-notes {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 /* Typing mistakes */
@@ -561,6 +1099,23 @@ select {
   /* Buttons stack on top of each other */
   .button-row {
     flex-direction: column;
+  }
+
+  /* Smaller help button so it fits beside the name */
+  button.help-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+
+  .guide-head,
+  .guide-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .guide-steps {
+    padding: 4px 16px;
   }
 }
 
